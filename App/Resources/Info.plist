@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!--
+	Single source of truth for supported languages. Merged with the generated Info.plist.
+	iOS picks a package bundle's language from this list, so every language must appear here.
+	scripts/check_localizations.py fails if a String Catalog key lacks any of these.
+	-->
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>tr</string>
+	</array>
+</dict>
+</plist>

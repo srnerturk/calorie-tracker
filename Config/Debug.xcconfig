@@ -1,0 +1,5 @@
+#include "Base.xcconfig"
+
+// USE_MOCK_SERVICES makes the composition root inject mock external services
+// (delayed, realistic Turkish data) instead of the real backend clients.
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG USE_MOCK_SERVICES

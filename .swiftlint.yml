@@ -1,0 +1,32 @@
+included:
+  - App
+  - Packages
+excluded:
+  - Packages/*/.build
+  - Packages/*/.swiftpm
+
+opt_in_rules:
+  - force_unwrapping
+  - empty_count
+  - first_where
+  - sorted_first_last
+  - toggle_bool
+  - unused_optional_binding
+  - vertical_whitespace_closing_braces
+
+force_unwrapping: error
+force_try: error
+force_cast: error
+
+line_length:
+  warning: 120
+  ignores_comments: true
+
+identifier_name:
+  # xs…xl: the Spacing t-shirt scale
+  excluded: [id, ml, x, y, xs, s, m, l, xl]
+
+# Formatting rules that SwiftFormat owns
+disabled_rules:
+  - trailing_comma
+  - opening_brace

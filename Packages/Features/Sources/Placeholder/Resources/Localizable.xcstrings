@@ -1,0 +1,142 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "placeholder.plan.calories %lld" : {
+      "comment" : "Placeholder screen: today's calorie target. Argument is kcal.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld kcal"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld kcal"
+          }
+        }
+      }
+    },
+    "placeholder.plan.failed" : {
+      "comment" : "Placeholder screen: targets could not be read.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't read your plan."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan bilgisi okunamadı."
+          }
+        }
+      }
+    },
+    "placeholder.plan.none" : {
+      "comment" : "Placeholder screen: no plan exists yet.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You don't have a plan yet."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Henüz bir planın yok."
+          }
+        }
+      }
+    },
+    "placeholder.sample.body" : {
+      "comment" : "Placeholder screen: body type sample.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Body text sample"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gövde metni örneği"
+          }
+        }
+      }
+    },
+    "placeholder.sample.caption" : {
+      "comment" : "Placeholder screen: caption type sample.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Badge text"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rozet metni"
+          }
+        }
+      }
+    },
+    "placeholder.sample.headline" : {
+      "comment" : "Placeholder screen: headline type sample.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Card title"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kart başlığı"
+          }
+        }
+      }
+    },
+    "placeholder.sample.title" : {
+      "comment" : "Placeholder screen: title type sample.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Title"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başlık"
+          }
+        }
+      }
+    },
+    "placeholder.title" : {
+      "comment" : "Placeholder screen title.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bugün"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
