@@ -4,7 +4,7 @@ import PackageDescription
 // One target per feature. Features depend only on Domain and DesignSystem, never on Data.
 let package = Package(
     name: "Features",
-    defaultLocalization: "tr",
+    defaultLocalization: "en",
     platforms: [.iOS(.v17)],
     products: [
         .library(name: "Navigation", targets: ["Navigation"]),

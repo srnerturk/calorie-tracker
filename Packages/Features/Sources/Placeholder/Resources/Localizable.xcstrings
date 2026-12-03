@@ -1,5 +1,5 @@
 {
-  "sourceLanguage" : "tr",
+  "sourceLanguage" : "en",
   "strings" : {
     "placeholder.plan.calories %lld" : {
       "comment" : "Placeholder screen: today's calorie target. Argument is kcal.",

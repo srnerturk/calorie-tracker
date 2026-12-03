@@ -7,9 +7,9 @@ description: How user-facing text, formatting and supported languages work (Turk
 
 ## Principles
 
-- **The single list of supported languages** is `App/Resources/Info.plist` › `CFBundleLocalizations` (now `tr`, `en`). iOS picks a Swift package's language from this list, so a language missing here never shows, even when the catalogs contain it.
+- **The single list of supported languages** is `App/Resources/Info.plist` › `CFBundleLocalizations` (now `en`, `tr`). iOS picks a Swift package's language from this list, so a language missing here never shows, even when the catalogs contain it.
 - `scripts/check_localizations.py` (run by `verify`) fails if any key in any `*.xcstrings` lacks a translated value for one of these languages.
-- Turkish is the source language of the catalogs and the development region (`options.developmentLanguage: tr` in `project.yml`).
+- **English is the fallback** (development region, `options.developmentLanguage: en` in `project.yml`), so a device in an unsupported language sees English. Every `*.xcstrings` uses `"sourceLanguage" : "en"` and every package with resources uses `defaultLocalization: "en"`. Turkish is still the primary market and product language: write Turkish copy first, but both translations are required.
 - Domain holds no user-facing text. Enum labels (`Goal`, `ActivityLevel` …) are mapped to string keys in the feature that shows them.
 
 ## Adding text
@@ -31,5 +31,4 @@ Never build numbers, dates or units by string concatenation:
 1. Add `<string>de</string>` to `CFBundleLocalizations`.
 2. Add `de` translations to every `*.xcstrings`. `python3 scripts/check_localizations.py` lists what is missing.
 3. Add an English-and-German preview check for the longest screens (`.environment(\.locale, Locale(identifier: "de"))`).
-4. Fallback for unsupported device languages is the development region. Revisit it if the primary market changes.
-5. Run `verify`.
+4. Run `verify`.

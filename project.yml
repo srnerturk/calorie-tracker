@@ -4,7 +4,8 @@ options:
   bundleIdPrefix: com.serhan
   deploymentTarget:
     iOS: "17.0"
-  developmentLanguage: tr
+  # Fallback for device languages the app does not support. Supported list: App/Resources/Info.plist.
+  developmentLanguage: en
   createIntermediateGroups: true
   groupSortPosition: top
 

@@ -1,6 +1,6 @@
 # Calorie Tracker (code name)
 
-iOS calorie, macro and water tracker: personal plan from onboarding, photo-based AI food logging, hard paywall. SwiftUI, iOS 17+, iPhone portrait only, Swift 6 strict concurrency. Languages: Turkish (primary) and English, built to add more.
+iOS calorie, macro and water tracker: personal plan from onboarding, photo-based AI food logging, hard paywall. SwiftUI, iOS 17+, iPhone portrait only, Swift 6 strict concurrency. Languages: Turkish (primary market) and English (fallback for unsupported device languages), built to add more.
 
 ## Sources of truth
 
