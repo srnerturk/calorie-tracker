@@ -35,4 +35,10 @@ cd Packages/Features && swift build --build-tests \
 ## Known environment issues
 
 - Missing tools: `brew bundle` (reads `Brewfile`).
-- Inside Claude Code's sandbox, `xcodebuild` and `simctl` cannot reach CoreSimulator, and SwiftPM needs `--disable-sandbox`. Steps 5–6 then have to be run by the user (`! scripts/verify.sh`). Say so in the summary rather than skipping silently.
+- Inside Claude Code's sandbox, `xcodebuild` and `simctl` cannot reach CoreSimulator, and SwiftPM needs `--disable-sandbox`. Steps 5–6 then have to be run by the user (`! scripts/verify.sh 2>&1`, without `| tail`, which hides all output until the end). Say so in the summary rather than skipping silently.
+- `xcodebuild -quiet` hides test counts. Read them from the newest result bundle; inside the sandbox `xcresulttool` needs a writable home:
+  ```bash
+  R=$(ls -td ~/Library/Developer/Xcode/DerivedData/CalorieTracker-*/Logs/Test/*.xcresult | head -1)
+  mkdir -p "$TMPDIR/home" && HOME="$TMPDIR/home" xcrun xcresulttool get test-results summary --path "$R"
+  ```
+- On beta simulator runtimes, `IDESchemeActionDeviceRecord … invalidDigitCount` log lines are Xcode noise, not failures.
