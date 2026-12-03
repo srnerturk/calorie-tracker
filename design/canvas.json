@@ -1,0 +1,456 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 393,
+      "h": 852,
+      "title": "1 · Karşılama"
+    },
+    {
+      "file": "02-Hedef.dc.html",
+      "x": 473,
+      "y": 0,
+      "w": 393,
+      "h": 852,
+      "title": "2 · Hedef seçimi"
+    },
+    {
+      "file": "03-Kilo.dc.html",
+      "x": 946,
+      "y": 0,
+      "w": 393,
+      "h": 852,
+      "title": "3 · Mevcut kilo"
+    },
+    {
+      "file": "04-Hiz.dc.html",
+      "x": 1419,
+      "y": 0,
+      "w": 393,
+      "h": 852,
+      "title": "4 · Hız"
+    },
+    {
+      "file": "05-Hazirlaniyor.dc.html",
+      "x": 1892,
+      "y": 0,
+      "w": 393,
+      "h": 852,
+      "title": "5 · Plan hazırlanıyor"
+    },
+    {
+      "file": "06-Plan.dc.html",
+      "x": 2365,
+      "y": 0,
+      "w": 393,
+      "h": 852,
+      "title": "6 · Plan sonucu"
+    },
+    {
+      "file": "07-Paywall.dc.html",
+      "x": 2838,
+      "y": 0,
+      "w": 393,
+      "h": 1000,
+      "title": "7 · Paywall"
+    },
+    {
+      "file": "08-AnaSayfa.dc.html",
+      "x": 3311,
+      "y": 0,
+      "w": 393,
+      "h": 1220,
+      "title": "8 · Ana sayfa (tam kaydırma)"
+    },
+    {
+      "file": "09-Analiz.dc.html",
+      "x": 3784,
+      "y": 0,
+      "w": 393,
+      "h": 852,
+      "title": "9 · Fotoğraf analizi — onay"
+    },
+    {
+      "file": "09b-Analiz-Yukleniyor.dc.html",
+      "x": 4257,
+      "y": 0,
+      "w": 393,
+      "h": 852,
+      "title": "9b · Analiz sürüyor"
+    },
+    {
+      "file": "08-AnaSayfa-Koyu.dc.html",
+      "x": 0,
+      "y": 1620,
+      "w": 393,
+      "h": 1220,
+      "title": "8 · Ana sayfa — Koyu"
+    },
+    {
+      "file": "07-Paywall-Koyu.dc.html",
+      "x": 473,
+      "y": 1620,
+      "w": 393,
+      "h": 1000,
+      "title": "7 · Paywall — Koyu"
+    },
+    {
+      "file": "Stil-Ozeti.dc.html",
+      "x": 946,
+      "y": 1620,
+      "w": 1240,
+      "h": 1840,
+      "title": "Stil özeti — SwiftUI token'ları"
+    },
+    {
+      "file": "A01-Cinsiyet.dc.html",
+      "x": 0,
+      "y": 3840,
+      "w": 393,
+      "h": 852,
+      "title": "A1 · Cinsiyet"
+    },
+    {
+      "file": "A02-Dogum.dc.html",
+      "x": 473,
+      "y": 3840,
+      "w": 393,
+      "h": 852,
+      "title": "A2 · Doğum tarihi"
+    },
+    {
+      "file": "A03-Boy.dc.html",
+      "x": 946,
+      "y": 3840,
+      "w": 393,
+      "h": 852,
+      "title": "A3 · Boy"
+    },
+    {
+      "file": "A04-HedefKilo.dc.html",
+      "x": 1419,
+      "y": 3840,
+      "w": 393,
+      "h": 852,
+      "title": "A4 · Hedef kilo"
+    },
+    {
+      "file": "A05-Aktivite.dc.html",
+      "x": 1892,
+      "y": 3840,
+      "w": 393,
+      "h": 852,
+      "title": "A5 · Aktivite seviyesi"
+    },
+    {
+      "file": "A06-Egzersiz.dc.html",
+      "x": 2365,
+      "y": 3840,
+      "w": 393,
+      "h": 852,
+      "title": "A6 · Egzersiz sıklığı"
+    },
+    {
+      "file": "A07-Beslenme.dc.html",
+      "x": 2838,
+      "y": 3840,
+      "w": 393,
+      "h": 852,
+      "title": "A7 · Beslenme tercihi"
+    },
+    {
+      "file": "A08-Zorluk.dc.html",
+      "x": 3311,
+      "y": 3840,
+      "w": 393,
+      "h": 852,
+      "title": "A8 · Zorluklar (çoklu seçim)"
+    },
+    {
+      "file": "A09-NasilCalisir.dc.html",
+      "x": 3784,
+      "y": 3840,
+      "w": 393,
+      "h": 852,
+      "title": "A9 · Nasıl çalışır"
+    },
+    {
+      "file": "A10-Saglik.dc.html",
+      "x": 4257,
+      "y": 3840,
+      "w": 393,
+      "h": 852,
+      "title": "A10 · Apple Sağlık izni"
+    },
+    {
+      "file": "A11-Bildirim.dc.html",
+      "x": 4730,
+      "y": 3840,
+      "w": 393,
+      "h": 852,
+      "title": "A11 · Bildirim izni"
+    },
+    {
+      "file": "A12-Hesap.dc.html",
+      "x": 5203,
+      "y": 3840,
+      "w": 393,
+      "h": 852,
+      "title": "A12 · Hesap oluştur"
+    },
+    {
+      "file": "A13-YasSiniri.dc.html",
+      "x": 5676,
+      "y": 3840,
+      "w": 393,
+      "h": 852,
+      "title": "A13 · 18 yaş altı"
+    },
+    {
+      "file": "A14-SagliksizHedef.dc.html",
+      "x": 6149,
+      "y": 3840,
+      "w": 393,
+      "h": 852,
+      "title": "A14 · Sağlıksız hedef uyarısı"
+    },
+    {
+      "file": "B1-Kamera.dc.html",
+      "x": 0,
+      "y": 5072,
+      "w": 393,
+      "h": 852,
+      "title": "B1 · Kamera"
+    },
+    {
+      "file": "B2-Metinle.dc.html",
+      "x": 473,
+      "y": 5072,
+      "w": 393,
+      "h": 852,
+      "title": "B2 · Metinle ekle"
+    },
+    {
+      "file": "B3-SonYenenler.dc.html",
+      "x": 946,
+      "y": 5072,
+      "w": 393,
+      "h": 852,
+      "title": "B3 · Son yenenler & favoriler"
+    },
+    {
+      "file": "B4-Porsiyon.dc.html",
+      "x": 1419,
+      "y": 5072,
+      "w": 393,
+      "h": 852,
+      "title": "B4 · Porsiyon düzenleme"
+    },
+    {
+      "file": "B5-YemekYok.dc.html",
+      "x": 1892,
+      "y": 5072,
+      "w": 393,
+      "h": 852,
+      "title": "B5 · Yemek bulunamadı"
+    },
+    {
+      "file": "B6-Limit.dc.html",
+      "x": 2365,
+      "y": 5072,
+      "w": 393,
+      "h": 852,
+      "title": "B6 · Günlük limit doldu"
+    },
+    {
+      "file": "C1-Su.dc.html",
+      "x": 0,
+      "y": 6304,
+      "w": 393,
+      "h": 852,
+      "title": "C1 · Su detayı"
+    },
+    {
+      "file": "C2-KiloGir.dc.html",
+      "x": 473,
+      "y": 6304,
+      "w": 393,
+      "h": 852,
+      "title": "C2 · Kilo girişi"
+    },
+    {
+      "file": "C3-Ilerleme.dc.html",
+      "x": 946,
+      "y": 6304,
+      "w": 393,
+      "h": 1000,
+      "title": "C3 · İlerleme sekmesi"
+    },
+    {
+      "file": "C4-Gecmis.dc.html",
+      "x": 1419,
+      "y": 6304,
+      "w": 393,
+      "h": 960,
+      "title": "C4 · Geçmiş sekmesi"
+    },
+    {
+      "file": "C5-GunDetay.dc.html",
+      "x": 1892,
+      "y": 6304,
+      "w": 393,
+      "h": 1060,
+      "title": "C5 · Geçmiş gün detayı"
+    },
+    {
+      "file": "D1-BosGun.dc.html",
+      "x": 0,
+      "y": 7904,
+      "w": 393,
+      "h": 1520,
+      "title": "D1 · Boş gün"
+    },
+    {
+      "file": "D2-AnalizSuruyor.dc.html",
+      "x": 473,
+      "y": 7904,
+      "w": 393,
+      "h": 1260,
+      "title": "D2 · Analizi süren kayıt"
+    },
+    {
+      "file": "D3-HedefAsildi.dc.html",
+      "x": 946,
+      "y": 7904,
+      "w": 393,
+      "h": 1310,
+      "title": "D3 · Kalori hedefi aşıldı"
+    },
+    {
+      "file": "D4-AbonelikBitti.dc.html",
+      "x": 1419,
+      "y": 7904,
+      "w": 393,
+      "h": 1380,
+      "title": "D4 · Abonelik sona erdi"
+    },
+    {
+      "file": "E1-Ayarlar.dc.html",
+      "x": 0,
+      "y": 9804,
+      "w": 393,
+      "h": 1400,
+      "title": "E1 · Ayarlar"
+    },
+    {
+      "file": "E2-Profil.dc.html",
+      "x": 473,
+      "y": 9804,
+      "w": 393,
+      "h": 1060,
+      "title": "E2 · Profil ve hedefler"
+    },
+    {
+      "file": "E3-YeniPlan.dc.html",
+      "x": 946,
+      "y": 9804,
+      "w": 393,
+      "h": 852,
+      "title": "E3 · Yeni plan onayı"
+    },
+    {
+      "file": "E4-Bildirimler.dc.html",
+      "x": 1419,
+      "y": 9804,
+      "w": 393,
+      "h": 1000,
+      "title": "E4 · Bildirim ayarları"
+    },
+    {
+      "file": "E5-Abonelik.dc.html",
+      "x": 1892,
+      "y": 9804,
+      "w": 393,
+      "h": 852,
+      "title": "E5 · Abonelik"
+    },
+    {
+      "file": "E6-HesapSil.dc.html",
+      "x": 2365,
+      "y": 9804,
+      "w": 393,
+      "h": 900,
+      "title": "E6 · Hesap silme"
+    }
+  ],
+  "annotations": [
+    {
+      "id": "t1",
+      "x": 0,
+      "y": -280,
+      "w": 240,
+      "maxW": 4650,
+      "text": "Onboarding → Paywall → Uygulama (açık mod)",
+      "kind": "title1"
+    },
+    {
+      "id": "t2",
+      "x": 0,
+      "y": 1360,
+      "w": 240,
+      "maxW": 2186,
+      "text": "Koyu mod ve stil özeti",
+      "kind": "title1"
+    },
+    {
+      "id": "tA",
+      "x": 0,
+      "y": 3580,
+      "w": 240,
+      "maxW": 6542,
+      "text": "Onboarding — ek ekranlar",
+      "kind": "title1"
+    },
+    {
+      "id": "tB",
+      "x": 0,
+      "y": 4812,
+      "w": 240,
+      "maxW": 2758,
+      "text": "Yemek ekleme",
+      "kind": "title1"
+    },
+    {
+      "id": "tC",
+      "x": 0,
+      "y": 6044,
+      "w": 240,
+      "maxW": 2285,
+      "text": "Takip",
+      "kind": "title1"
+    },
+    {
+      "id": "tD",
+      "x": 0,
+      "y": 7644,
+      "w": 240,
+      "maxW": 1812,
+      "text": "Ana sayfa durumları",
+      "kind": "title1"
+    },
+    {
+      "id": "tE",
+      "x": 0,
+      "y": 9544,
+      "w": 240,
+      "maxW": 2758,
+      "text": "Ayarlar",
+      "kind": "title1"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}
