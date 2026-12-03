@@ -1,0 +1,19 @@
+// Settings shared by every configuration of the app target.
+
+// Temporary code name; change here only.
+PRODUCT_BUNDLE_IDENTIFIER = com.serhan.calorietracker
+APP_DISPLAY_NAME = Kalori
+MARKETING_VERSION = 0.1.0
+CURRENT_PROJECT_VERSION = 1
+
+IPHONEOS_DEPLOYMENT_TARGET = 17.0
+TARGETED_DEVICE_FAMILY = 1
+SWIFT_VERSION = 6.0
+SWIFT_STRICT_CONCURRENCY = complete
+SWIFT_EMIT_LOC_STRINGS = YES
+LOCALIZATION_PREFERS_STRING_CATALOGS = YES
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
+ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor
+
+// Real values live in Secrets.xcconfig (git-ignored). Copy Secrets.xcconfig.example to create it.
+#include? "Secrets.xcconfig"
