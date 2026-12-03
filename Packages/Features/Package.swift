@@ -1,7 +1,7 @@
 // swift-tools-version: 6.0
 import PackageDescription
 
-// One target per feature. Features depend only on Domain and DesignSystem, never on Data.
+/// One target per feature. Features depend only on Domain and DesignSystem, never on Data.
 let package = Package(
     name: "Features",
     defaultLocalization: "en",

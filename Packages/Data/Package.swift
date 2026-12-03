@@ -1,7 +1,7 @@
 // swift-tools-version: 6.0
 import PackageDescription
 
-// The module is named `DataLayer` because a module called `Data` would shadow `Foundation.Data`.
+/// The module is named `DataLayer` because a module called `Data` would shadow `Foundation.Data`.
 let package = Package(
     name: "Data",
     platforms: [.iOS(.v17)],

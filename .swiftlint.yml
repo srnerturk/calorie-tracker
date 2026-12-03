@@ -23,7 +23,8 @@ line_length:
   ignores_comments: true
 
 identifier_name:
-  excluded: [id, ml, x, y]
+  # xs…xl: the Spacing t-shirt scale
+  excluded: [id, ml, x, y, xs, s, m, l, xl]
 
 # Formatting rules that SwiftFormat owns
 disabled_rules:

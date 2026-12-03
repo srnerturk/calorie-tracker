@@ -9,7 +9,9 @@ struct AppColorTests {
         let token: AppColor
         let lightHex: UInt32
         let darkHex: UInt32
-        var testDescription: String { token.rawValue }
+        var testDescription: String {
+            token.rawValue
+        }
     }
 
     static let styleSummary: [Expectation] = [
