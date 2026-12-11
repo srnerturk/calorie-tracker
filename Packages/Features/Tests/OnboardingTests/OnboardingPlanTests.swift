@@ -116,4 +116,26 @@ struct OnboardingPlanTests {
         #expect(viewModel.state == .saveFailed)
         #expect(!finished)
     }
+
+    @Test("Analytics: each screen shown, the plan result and the completion (analysis §17)")
+    func analytics() async {
+        let analytics = RecordingAnalytics()
+        let viewModel = makeViewModel(analytics: analytics)
+        await viewModel.start()
+        viewModel.selectGoal(.lose)
+
+        await viewModel.confirm(.welcome)
+        await viewModel.confirm(.goal)
+        fill(viewModel, with: .complete(goal: .lose))
+        viewModel.path = [.step(.preparing)]
+        await viewModel.runPreparation()
+        await viewModel.finish()
+
+        #expect(analytics.events.prefix(2) == [
+            .onboardingStepViewed(step: .goal, index: 1),
+            .onboardingStepViewed(step: .sex, index: 2),
+        ])
+        #expect(analytics.events.contains(.planResultViewed))
+        #expect(analytics.events.last == .onboardingCompleted(goal: .lose, weeklyPaceKg: 0.5))
+    }
 }

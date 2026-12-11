@@ -2,6 +2,14 @@ import Domain
 import Foundation
 @testable import Onboarding
 
+final class RecordingAnalytics: AnalyticsTracker, @unchecked Sendable {
+    private(set) var events: [AnalyticsEvent] = []
+
+    func track(_ event: AnalyticsEvent) {
+        events.append(event)
+    }
+}
+
 enum OnboardingFixture {
     static let calendar = Calendar(identifier: .gregorian)
     static let today = Date(timeIntervalSince1970: 1_796_000_000)
@@ -11,6 +19,7 @@ enum OnboardingFixture {
 func makeViewModel(
     store: InMemoryStore = InMemoryStore(),
     locale: Locale = Locale(identifier: "tr_TR"),
+    analytics: RecordingAnalytics = RecordingAnalytics(),
     onFinished: @escaping @MainActor () -> Void = {}
 ) -> OnboardingViewModel {
     let today = OnboardingFixture.today
@@ -23,6 +32,7 @@ func makeViewModel(
         locale: locale,
         now: { today },
         pause: { _ in },
+        analytics: analytics,
         onFinished: onFinished
     )
 }

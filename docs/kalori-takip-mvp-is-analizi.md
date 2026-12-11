@@ -1,6 +1,8 @@
 # Kalori Takip Uygulaması — MVP İş Analizi
 
-Sürüm: 0.1 (taslak) · Platform: iOS · Tarih: Aralık 2026
+Sürüm: 0.2 · Platform: iOS · Tarih: Aralık 2026
+
+> 0.2'deki değişiklikler: Faz 1 kararları (aktivite hızdan önce, hedef kilo yönü, BMI üst sınırı) ve Faz 2 kararları (hesap yerine anonim kimlik, izinler satın almadan sonra, yapay zekâ rızası ilk analizde, paywall davranışı, analitik portu). Değişen bölümler: §1.1, §3, §5, §10, §11, §12, §14, §15, §16, §17, §19, §20.
 
 > Uygulama adı henüz belirlenmedi; doküman boyunca **[Uygulama]** olarak geçer.
 
@@ -14,7 +16,7 @@ MVP'nin ana döngüsü:
 
 1. Kullanıcı soru-cevap şeklinde ilerleyen bir onboarding'i tamamlar.
 2. Kişisel planını (günlük kalori, protein, karbonhidrat, yağ ve su hedefi) görür.
-3. Deneme süreli aboneliği başlatır (sert paywall).
+3. Deneme süreli aboneliği başlatır (sert paywall); ardından bildirim ve Apple Sağlık izinlerini verir.
 4. Gün içinde yemeklerinin fotoğrafını çeker; yapay zekâ içeriği ve besin değerlerini tahmin eder, kullanıcı onaylar veya düzeltir.
 5. Su içtikçe tek dokunuşla kaydeder, kilosunu düzenli olarak girer.
 
@@ -28,6 +30,10 @@ MVP'nin ana döngüsü:
 | Satın alma altyapısı | RevenueCat (StoreKit 2 üzerine) | Doğrudan StoreKit 2 ve kendi doğrulama servisimiz |
 | Veri saklama | Cihazda (SwiftData); bulutta yalnızca hesap ve abonelik bilgisi | Tam bulut senkronizasyonu |
 | Fotoğraf saklama | Tahmin sonrası sunucuda saklanmaz | Fotoğrafları kullanıcı geçmişi için saklamak |
+| Kimlik | Hesap oluşturma yok; cihazda üretilen anonim kurulum kimliği (Keychain) backend ve RevenueCat kullanıcı kimliği olarak kullanılır | Zorunlu Sign in with Apple: veri yalnızca cihazda olduğundan kullanıcıya değer katmaz, App Store Kural 5.1.1(v) ile gerilir ve hesap silme yükümlülüğü getirir |
+| İzinlerin zamanı | Bildirim ve Apple Sağlık izinleri satın almadan sonra, bağlamıyla istenir | Paywall'dan önce istemek: huniye adım ekler, deneme hatırlatıcısı bağlamı kaybolur |
+| Yapay zekâ ve KVKK rızası | İlk fotoğraf veya metin analizinden hemen önce, bir kez | Onboarding'de toplu rıza: işlemle zamanı ayrışır, App Store Kural 5.1.2(i) ile uyumu zayıflar |
+| Ürün analitiği | Araç seçilene kadar Domain'de bir port ve yalnızca loglayan bir implementasyon | Araç seçilene kadar ölçmemek: dönüşüm hunisi ilk günden görünmez |
 
 ---
 
@@ -45,8 +51,8 @@ MVP'nin ana döngüsü:
 ### 3.1 MVP kapsamında
 
 - Onboarding (soru akışı, plan hesaplama, plan sonuç ekranı)
-- Sign in with Apple
-- Deneme süreli abonelik paywall'u
+- Anonim kullanıcı kimliği (hesap oluşturma yok)
+- Deneme süreli abonelik paywall'u ve deneme bitişi hatırlatıcısı
 - Ana sayfa: kalori halkası, makro çubukları, su göstergesi, öğün listesi
 - Fotoğrafla yemek ekleme ve onay ekranı
 - Metinle yemek ekleme (yedek yol)
@@ -66,7 +72,7 @@ MVP'nin ana döngüsü:
 - Apple Watch uygulaması, widget'lar
 - Barkod okuma
 - Gelişmiş raporlar ve dışa aktarma
-- Bulut senkronizasyonu ve çoklu cihaz
+- Bulut senkronizasyonu ve çoklu cihaz; bununla birlikte hesap ve Sign in with Apple
 - Android
 
 ---
@@ -105,36 +111,38 @@ iOS → (JWT + fotoğraf) → Backend → yetki ve limit kontrolü → Görsel d
 
 ## 5. Onboarding
 
-Her ekranda tek soru bulunur. Üstte ilerleme çubuğu, solda geri butonu yer alır. Cevap seçildiğinde "Devam" butonu aktifleşir. Kullanıcı onboarding'i yarıda bırakırsa cevapları cihazda saklanır ve kaldığı yerden devam eder.
+Her ekranda tek soru bulunur. Üstte ilerleme çubuğu, solda geri butonu yer alır. Cevap seçildiğinde "Devam" butonu aktifleşir. Kullanıcı onboarding'i yarıda bırakırsa cevapları cihazda saklanır ve kaldığı yerden devam eder. İlerleme sayacı yalnızca o kullanıcıya gösterilen soru ekranlarını sayar (hedef "korumak" ise 9, değilse 11).
 
 ### 5.1 Ekranlar
 
 | # | Ekran | İçerik | Zorunlu | Doğrulama |
 |---|---|---|---|---|
-| 1 | Karşılama | Değer önerisi, örnek görsel, "Başla" ve "Zaten hesabım var" | — | — |
+| 1 | Karşılama | Değer önerisi, örnek görsel, "Başla" | — | — |
 | 2 | Hedef | Kilo vermek / Kilomu korumak / Kilo almak | Evet | — |
 | 3 | Cinsiyet | Kadın / Erkek (hesaplama için gerekli olduğu kısa bir notla) | Evet | — |
 | 4 | Doğum tarihi | Tarih seçici | Evet | 18 yaş altı → Bölüm 5.3 |
 | 5 | Boy | Cm veya ft/in, kaydırmalı seçici | Evet | 120–230 cm |
-| 6 | Mevcut kilo | Kg veya lb, kaydırmalı seçici | Evet | 35–300 kg |
-| 7 | Hedef kilo | Kaydırmalı seçici; altında "X kg vermek gerçekçi bir hedef" gibi geri bildirim | Hedef "korumak" değilse | Bölüm 5.3 |
-| 8 | Hız | Slider; tahmini hedefe ulaşma tarihi canlı güncellenir | Hedef "korumak" değilse | Bölüm 6.3 |
-| 9 | Aktivite seviyesi | 5 seçenek, her biri kısa açıklamalı | Evet | — |
+| 6 | Mevcut kilo | Kg veya lb, kaydırmalı seçici | Evet | 35–300 kg; mevcut BMI → Bölüm 5.3 |
+| 7 | Hedef kilo | Kaydırmalı seçici; altında "X kg vermek gerçekçi bir hedef" gibi geri bildirim ve hedefteki BMI | Hedef "korumak" değilse | Hedef yönünde olmalı; Bölüm 5.3 |
+| 8 | Aktivite seviyesi | 5 seçenek, her biri kısa açıklamalı | Evet | — |
+| 9 | Hız | Slider; tahmini hedefe ulaşma tarihi ve günlük kalori farkı canlı güncellenir | Hedef "korumak" değilse | Bölüm 6.3, 6.4 |
 | 10 | Haftalık egzersiz | 0 / 1–2 / 3–4 / 5+ gün | Evet | — |
 | 11 | Beslenme tercihi | Standart / Vejetaryen / Vegan / Pesketaryen | Evet | — |
 | 12 | Engeller | "Seni en çok ne zorluyor?" (çoklu seçim): Tutarlılık, Atıştırma, Zaman, Motivasyon, Ne yiyeceğimi bilmemek | Hayır | — |
-| 13 | Sosyal kanıt ara ekranı | Uygulamanın nasıl çalıştığını anlatan kısa görsel ekran | — | — |
-| 14 | Apple Health izni | Açıklama ekranı, ardından sistem izni | Hayır | Reddedilirse akış devam eder |
-| 15 | Bildirim izni | Açıklama ekranı, ardından sistem izni | Hayır | Reddedilirse akış devam eder |
-| 16 | Plan hazırlanıyor | 3–4 saniyelik animasyon, sırayla tamamlanan adımlar ("Metabolizman hesaplanıyor" vb.) | — | — |
-| 17 | Plan sonucu | Günlük kalori, makro dağılımı, su hedefi, tahmini hedef tarihi | — | — |
-| 18 | Hesap oluştur | Sign in with Apple | Evet | — |
-| 19 | Paywall | Bölüm 11 | Evet | — |
+| 13 | Nasıl çalışır | Uygulamanın nasıl çalıştığını anlatan kısa görsel ekran | — | — |
+| 14 | Plan hazırlanıyor | 3–4 saniyelik animasyon, sırayla tamamlanan adımlar ("Metabolizman hesaplanıyor" vb.) | — | — |
+| 15 | Plan sonucu | Günlük kalori, makro dağılımı, su hedefi, tahmini hedef tarihi, tıbbi uyarı | — | — |
+| 16 | Paywall | Bölüm 11 | Evet | — |
+| 17 | Bildirim izni | Açıklama ekranı, ardından sistem izni; verilirse deneme bitişi hatırlatıcısı kurulur | Hayır | Reddedilirse akış devam eder |
+| 18 | Apple Sağlık izni | Açıklama ekranı (Bölüm 15'teki veriler), ardından sistem izni | Hayır | Reddedilirse akış devam eder |
 
 Notlar:
 - Ekran 12'nin cevabı hesaba girmez; ileride kişiselleştirilmiş bildirim metinleri için saklanır.
 - Ekran 11'in cevabı MVP'de hesaba girmez, yapay zekâ isteminde bağlam olarak kullanılır.
-- Apple Health izni verilirse ve Health'te boy, kilo veya doğum tarihi varsa ilgili ekranlar önceden doldurulmuş gelir (sıralama değişmez, kullanıcı onaylar).
+- Aktivite seviyesi hızdan önce sorulur: hız ekranı minimum kalori tabanını (Bölüm 6.4) uygulamak için TDEE'ye, TDEE de aktivite seviyesine ihtiyaç duyar.
+- Profil, kilo ve ilk hedefler plan sonucu ekranında "Devam" denildiğinde kaydedilir. Uygulama sonraki açılışlarda profili olan ama aboneliği olmayan kullanıcıyı doğrudan paywall'a götürür.
+- Ekran 17–18 yalnızca ilk satın almadan sonra bir kez gösterilir. Apple Sağlık verisiyle onboarding ekranlarını önceden doldurma MVP'den çıkarıldı (izin, ölçü ekranlarından sonra istendiği için uygulanamıyordu).
+- Karşılama ekranında "Zaten hesabım var" bulunmaz (hesap yok). Uygulamayı yeniden kuran kullanıcı onboarding'i tekrar yapar ve aboneliğini paywall'daki "Satın alımları geri yükle" ile geri alır.
 
 ### 5.2 Aktivite seviyesi seçenekleri
 
@@ -151,8 +159,9 @@ Notlar:
 | Kural | Davranış |
 |---|---|
 | Yaş 18'in altında | Akış durur; uygulamanın 18 yaş ve üzeri için olduğunu anlatan bilgilendirme ekranı gösterilir. Plan oluşturulmaz. |
-| Hedef kilonun BMI değeri 18.5'in altında | Hedef kabul edilmez; "Bu hedef sağlıklı aralığın altında" mesajı ve önerilen en düşük hedef gösterilir. |
-| Mevcut BMI 18.5'in altında ve hedef "kilo vermek" | "Kilo vermek" seçeneği kullanılamaz; "korumak" veya "almak" önerilir. |
+| Hedef kilonun BMI değeri 18.5'in altında | Hedef kabul edilmez; "Bu hedef sağlıklı aralığın altında" mesajı, sağlıklı aralık (BMI 18.5–24.9, üst sınır yalnızca bilgi amaçlı) ve önerilen en düşük hedef (tam kg'a yukarı yuvarlanmış) gösterilir. |
+| Mevcut BMI 18.5'in altında ve hedef "kilo vermek" | Mevcut kilo ekranından sonra gösterilir (BMI ancak o zaman bilinir). "Kilo vermek" kullanılamaz; kullanıcı "korumak" veya "almak" seçerek devam eder. |
+| Hedef kilo hedefin yönünde değil | "Kilo vermek" için hedef mevcut kilonun altında, "kilo almak" için üstünde olmalı; değilse "Devam" pasif kalır ve nedeni gösterilir. |
 | Hesaplanan kalori minimum tabanın altında | Bölüm 6.4'teki kural uygulanır. |
 
 Bu eşikler ürün varsayılanlarıdır; yayın öncesinde bir diyetisyen tarafından gözden geçirilmelidir.
@@ -329,9 +338,11 @@ Limitler backend'de uygulanır, gece yarısında (kullanıcının saat dilimine 
 | Öğün hatırlatıcısı | Açık | 09:00, 13:00, 19:30 | O öğüne kayıt girildiyse gönderilmez |
 | Su hatırlatıcısı | Açık | 10:00–20:00 arası 2 saatte bir | Su hedefine ulaşıldıysa gönderilmez |
 | Kilo girişi | Açık | Pazartesi 08:00 | — |
-| Deneme bitişi | Açık | Ücretlendirmeden 2 gün önce | Kullanıcı kapatabilir, ancak paywall'da bahsedilir |
+| Deneme bitişi | Açık | Ücretlendirmeden 2 gün önceki gün, 10:00 | Kullanıcı kapatabilir, ancak paywall'da bahsedilir |
 
 Tüm saatler ayarlardan değiştirilebilir. Bildirim metinleri yargılayıcı olmayan, teşvik edici bir dille yazılır.
+
+Bildirim izni satın almadan hemen sonra istenir (Bölüm 5.1, ekran 17); izin verilirse deneme bitişi hatırlatıcısı o anda kurulur. Hatırlatma zamanı geçmişte kalıyorsa kurulmaz. Öğün ve su hatırlatıcıları yerel bildirimlerle günlük kurulur; o günün öğünü veya su hedefi tamamlandığında o günün bildirimi iptal edilir.
 
 ---
 
@@ -339,19 +350,22 @@ Tüm saatler ayarlardan değiştirilebilir. Bildirim metinleri yargılayıcı ol
 
 ### 11.1 Ekran içeriği
 
-- Başlık: kişisel plana referans veren bir mesaj ("Planın hazır, hedefine X tarihinde ulaşabilirsin").
+- Başlık: "Hedefine ulaşmak için her şey hazır".
 - Öne çıkan özellikler (3–4 madde): fotoğrafla kalori, kişisel plan, su ve kilo takibi.
-- Deneme zaman çizelgesi: Bugün tam erişim → 5. gün hatırlatma → 7. gün ücretlendirme.
+- Deneme zaman çizelgesi: Bugün tam erişim → (deneme süresi − 2). gün hatırlatma → deneme süresinin son günü ücretlendirme (7 günlük denemede 5. ve 7. gün).
 - Paketler:
   - **Yıllık:** 7 gün ücretsiz deneme; "En avantajlı" etiketi, aylık karşılığı gösterilir. Varsayılan seçili.
   - **Haftalık:** Deneme yok.
-- Ana buton: "Ücretsiz denemeyi başlat".
+- Ana buton: seçili paketin denemesi varsa "Ücretsiz denemeyi başlat", yoksa "Abone ol".
+- Kullanıcı deneme hakkını daha önce kullandıysa (StoreKit/RevenueCat uygunluk kontrolü) deneme ifadeleri ve zaman çizelgesi gösterilmez, yenileme metni ilk ücretlendirmenin hemen olacağını söyler.
+- Fiyatlar ve paketler RevenueCat Offerings'ten gelir; uygulamada fiyat yazılmaz, StoreKit'in yerelleştirilmiş fiyat metni kullanılır.
 - Alt kısımda: fiyat ve yenileme koşulları metni, "Satın alımları geri yükle", Kullanım Koşulları ve Gizlilik Politikası bağlantıları.
 
 ### 11.2 Kurallar
 
-- Sert paywall: Aktif deneme veya abonelik olmadan ana sayfaya geçilmez.
-- Paywall kapatılırsa (X butonu belirgin değil ama mevcut) kullanıcı bir sonraki açılışta yine paywall'u görür.
+- Sert paywall: Aktif deneme veya abonelik olmadan ana sayfaya geçilmez. Onboarding sonrası paywall'da kapatma veya geri butonu yoktur; gizli kapatma butonu kullanılmaz (App Review'da aldatıcı tasarım riski).
+- Kullanıcı uygulamayı kapatıp açarsa yine paywall'u görür.
+- Abonelik durumu okunamazsa (ör. ilk açılışta çevrim dışı) profili olan kullanıcı salt okunur moda alınır; kilitlenmez.
 - Abonelik sona erdiğinde ana sayfa ve geçmiş salt okunur erişilebilir; ekleme işlemleri paywall'u açar. Kullanıcının verisi silinmez.
 - Fiyatlar App Store Connect'te belirlenir (bkz. Açık sorular).
 
@@ -359,7 +373,8 @@ Tüm saatler ayarlardan değiştirilebilir. Bildirim metinleri yargılayıcı ol
 
 - RevenueCat "premium" yetkisi (entitlement) tek bir yetki olarak tanımlanır.
 - Backend, RevenueCat webhook'larıyla kullanıcının yetki durumunu kendi veritabanında tutar; her yapay zekâ isteğinde bu durumu kontrol eder.
-- RevenueCat kullanıcı kimliği, Sign in with Apple sonrası backend'in ürettiği kullanıcı kimliğiyle eşlenir.
+- RevenueCat, cihazda üretilip Keychain'de saklanan anonim kurulum kimliğiyle yapılandırılır; backend de aynı kimliği kullanır (Bölüm 14.1). Keychain kaydı uygulama silinip yeniden kurulduğunda da kalır.
+- Debug derlemesinde gerçek satın alma yerine gecikmeli bir mock abonelik servisi kullanılır.
 
 ### 11.4 App Store uyumu (Kural 3.1.2)
 
@@ -379,7 +394,7 @@ Tüm saatler ayarlardan değiştirilebilir. Bildirim metinleri yargılayıcı ol
 - **Bildirimler:** Bölüm 10'daki her bildirim için aç/kapa ve saat.
 - **Apple Health:** Bağlantı durumu, izinleri yönetmeye yönlendirme.
 - **Abonelik:** Mevcut paket, yenileme tarihi, "Aboneliği yönet" (App Store), "Satın alımları geri yükle".
-- **Hesap:** Çıkış yap, hesabı sil (App Store zorunluluğu; backend'deki tüm kullanıcı verisi silinir, cihaz verisi silinir).
+- **Verilerim:** "Verilerimi sil": cihazdaki tüm veri ve backend'deki anonim kullanıcı kaydı (kullanım sayaçları dahil) silinir. Abonelik App Store'da kalır; geri yükleme ile yeniden bağlanır.
 - **Yasal:** Gizlilik politikası, kullanım koşulları, KVKK aydınlatma metni, "Tıbbi tavsiye değildir" uyarısı.
 
 ---
@@ -425,11 +440,11 @@ Notlar:
 
 ## 14. Backend API
 
-Tüm istekler `Authorization: Bearer <JWT>` başlığıyla gelir.
+`/v1/auth/anonymous` dışındaki tüm istekler `Authorization: Bearer <JWT>` başlığıyla gelir.
 
-### 14.1 `POST /v1/auth/apple`
+### 14.1 `POST /v1/auth/anonymous`
 
-İstek: Apple kimlik belirteci. Yanıt: uygulama JWT'si, kullanıcı kimliği (RevenueCat'e verilecek).
+İstek: cihazdaki kurulum kimliği (UUID) ve App Attest doğrulaması. Yanıt: uygulama JWT'si. İlk istekte backend kullanıcı kaydını oluşturur; aynı kimlikle gelen sonraki istekler yeni JWT alır. Kullanıcı kimliği, RevenueCat'in kullandığı kurulum kimliğinin aynısıdır. App Attest, limit ve deneme kötüye kullanımına karşıdır.
 
 ### 14.2 `POST /v1/food/analyze-photo`
 
@@ -488,12 +503,13 @@ Doğruluk testi için yayın öncesi en az 100 fotoğraflık, gramajı tartılar
 
 | Veri | Okuma | Yazma |
 |---|---|---|
-| Boy | Evet | Hayır |
 | Kilo | Evet | Evet |
-| Doğum tarihi, cinsiyet | Evet (onboarding'i doldurmak için) | Hayır |
 | Su | Hayır | Evet |
 | Diyet enerjisi, protein, karbonhidrat, yağ | Hayır | Evet (kayıt başına) |
-| Aktif enerji | MVP'de hayır | — |
+| Boy, doğum tarihi, cinsiyet | MVP'de hayır (önceden doldurma kaldırıldı) | Hayır |
+| Adımlar, aktif enerji, antrenmanlar | MVP'de hayır | — |
+
+İzin, satın almadan sonra bir kez istenir (Bölüm 5.1, ekran 18) ve ayarlardan yönetilir. Açıklama ekranı yalnızca bu tablodaki verileri anar.
 
 Kayıt silindiğinde veya düzenlendiğinde Health'teki karşılığı da güncellenir.
 
@@ -501,12 +517,12 @@ Kayıt silindiğinde veya düzenlendiğinde Health'teki karşılığı da günce
 
 ## 16. Gizlilik ve uyum
 
-- **KVKK:** Sağlık verisi özel nitelikli kişisel veri sayılır. Aydınlatma metni ve açık rıza onboarding'de (hesap oluşturma adımında) alınır.
-- **Veri minimizasyonu:** Backend'de yalnızca kullanıcı kimliği, Apple kimliği, abonelik durumu ve günlük kullanım sayaçları tutulur. Yemek kayıtları, kilo ve profil verisi cihazda kalır.
+- **KVKK:** Sağlık verisi özel nitelikli kişisel veri sayılır. Aydınlatma metni paywall'da ve ayarlarda bağlantı olarak bulunur. Fotoğrafın veya metnin üçüncü taraf bir yapay zekâ sağlayıcısına gönderildiğine dair açık rıza, ilk analizden hemen önce bir kez alınır; rıza sürümü ve tarihi cihazda saklanır, rıza verilmeden analiz isteği gönderilmez. Bu sıra App Store Kural 5.1.2(i) ile de uyumludur. Metinler ve rızanın hukuki dayanağı yayın öncesinde hukuk tarafından onaylanmalıdır (Bölüm 20).
+- **Veri minimizasyonu:** Backend'de yalnızca anonim kullanıcı kimliği, abonelik durumu ve günlük kullanım sayaçları tutulur. Apple kimliği veya e-posta toplanmaz. Yemek kayıtları, kilo ve profil verisi cihazda kalır.
 - **Fotoğraflar:** Sunucuda saklanmaz ve loglanmaz. Model sağlayıcısının veri saklama ve eğitimde kullanmama koşulları sözleşme düzeyinde doğrulanır.
 - **App Store gizlilik etiketleri:** Sağlık ve fitness, kullanıcı içeriği (fotoğraflar), tanımlayıcılar, satın alımlar.
 - **Tıbbi uyarı:** Uygulamanın tıbbi tavsiye vermediği, sağlık sorunu olanların doktora danışması gerektiği onboarding sonucunda ve ayarlarda belirtilir.
-- **Hesap silme:** Uygulama içinden yapılabilir (App Store zorunluluğu).
+- **Veri silme:** Hesap olmadığı için hesap silme zorunluluğu doğmaz; buna rağmen "Verilerimi sil" uygulama içinden yapılabilir (Bölüm 12).
 
 ---
 
@@ -519,15 +535,19 @@ Kayıt silindiğinde veya düzenlendiğinde Health'teki karşılığı da günce
 | `onboarding_completed` | `goal`, `pace` |
 | `plan_result_viewed` | — |
 | `paywall_viewed` | `source` (onboarding / expired / settings) |
+| `paywall_purchase_tapped` | `product_id`, `has_trial` |
 | `trial_started` | `product_id` |
 | `subscription_started` / `subscription_cancelled` | `product_id` (RevenueCat entegrasyonundan) |
+| `purchase_failed` | `product_id`, `error` (iptal hariç) |
+| `purchases_restored` | `has_access` |
+| `permission_prompted` | `permission` (notifications / health), `granted` |
 | `food_scan_started` / `food_scan_succeeded` / `food_scan_failed` | `source`, `duration_ms`, `item_count`, `error` |
 | `food_entry_saved` | `source`, `edited_item_count`, `deleted_item_count` |
 | `water_added` | `amount_ml` |
 | `weight_logged` | `source` |
 | `quota_reached` | `type` |
 
-Kilo, boy ve yaş gibi değerler analitiğe gönderilmez. `edited_item_count` ve `deleted_item_count`, model doğruluğunun dolaylı ölçüsü olarak izlenir.
+Araç seçilene kadar olaylar Domain'deki `AnalyticsTracker` portundan geçer ve yalnızca cihaz loguna yazılır. Kilo, boy ve yaş gibi değerler analitiğe gönderilmez. `edited_item_count` ve `deleted_item_count`, model doğruluğunun dolaylı ölçüsü olarak izlenir.
 
 ---
 
@@ -546,14 +566,17 @@ Kilo, boy ve yaş gibi değerler analitiğe gönderilmez. `edited_item_count` ve
 ## 19. Kabul kriterleri (özet)
 
 - Onboarding, Bölüm 5.3'teki tüm güvenlik kurallarını uygular; 18 yaş altı kullanıcı plan alamaz.
+- Deneme hakkı olmayan kullanıcıya paywall'da deneme vaat edilmez.
+- Bildirim izni verilen ve denemede olan kullanıcıya ücretlendirmeden önce hatırlatma gider.
 - Hesaplanan kalori hedefi hiçbir durumda Bölüm 6.4'teki tabanın altına düşmez (elle düzenleme dahil).
 - Aktif yetkisi olmayan bir kullanıcının backend'e attığı analiz isteği 402 döner.
 - Fotoğraf sunucuda diske veya loga yazılmaz.
 - Onay ekranında porsiyon değiştirildiğinde besin değerleri orantılı ve anında güncellenir.
 - Uygulama çevrim dışıyken ana sayfa, geçmiş, su ve kilo girişi çalışır; yalnızca yapay zekâ analizi ağ ister.
-- Apple Health izni reddedildiğinde hiçbir akış kırılmaz.
+- Apple Health ve bildirim izinleri reddedildiğinde hiçbir akış kırılmaz.
+- Rıza verilmeden hiçbir fotoğraf veya metin backend'e gönderilmez.
 - Paywall, App Store Kural 3.1.2'nin gerektirdiği tüm öğeleri içerir.
-- Hesap silme, backend'deki kullanıcı verisini ve cihazdaki tüm veriyi kaldırır.
+- "Verilerimi sil", backend'deki anonim kullanıcı kaydını ve cihazdaki tüm veriyi kaldırır.
 
 ---
 
@@ -566,4 +589,8 @@ Kilo, boy ve yaş gibi değerler analitiğe gönderilmez. `edited_item_count` ve
 5. Cihaz verisinin yedeklenmesi: Bulut senkronizasyonu kapsam dışı olduğu için uygulama silinip yeniden yüklendiğinde kayıtlar kaybolur. MVP'de bu kabul edilebilir mi, yoksa iCloud (CloudKit) senkronizasyonu eklenmeli mi?
 6. Ürün analitiği aracı (ör. Mixpanel, Amplitude, PostHog).
 7. Güvenlik eşiklerinin bir diyetisyen tarafından onaylanması.
-8. İngilizce dil desteğinin zamanlaması.
+8. ~~İngilizce dil desteğinin zamanlaması.~~ İngilizce, desteklenmeyen cihaz dilleri için yedek dil olarak MVP'de var.
+9. KVKK aydınlatma metni ve yapay zekâ açık rızası metinlerinin, yurt dışına aktarım dayanağının hukuk tarafından onayı.
+10. Kullanım Koşulları, Gizlilik Politikası ve KVKK aydınlatma metni URL'leri.
+11. Abonelik ayarları tasarımındaki (E5) "Sınırsız fotoğrafla kalori" ifadesi, Bölüm 8.7'deki günlük limitlerle çelişiyor; ya limit ifadesi ya da tasarım değişmeli.
+12. Tasarım güncellemeleri: hesap ekranı (A12) kaldırıldı, Apple Sağlık izin ekranındaki (A10) veri listesi Bölüm 15'e göre düzeltilmeli, paywall'ın deneme hakkı olmayan kullanıcı için hâli tasarlanmalı.

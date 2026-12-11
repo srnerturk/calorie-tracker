@@ -1,0 +1,348 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "permissions.health.connect": {
+      "comment": "Primary button; shows the system sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect to Apple Health"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Sağlık'a bağlan"
+          }
+        }
+      }
+    },
+    "permissions.health.message": {
+      "comment": "Health permission message.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep your weight up to date in one place and send your meals and water to Health too."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilon tek yerde güncel kalsın, öğünlerin ve suyun Sağlık'a da yazılsın."
+          }
+        }
+      }
+    },
+    "permissions.health.note": {
+      "comment": "Info note under the data card.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You choose which data to allow in the next step. You can change it any time in Settings."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hangi verilere izin vereceğini bir sonraki adımda sen seçersin. İzinleri istediğin zaman Ayarlar'dan değiştirebilirsin."
+          }
+        }
+      }
+    },
+    "permissions.health.read.detail": {
+      "comment": "Health read types, analysis §15.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weight"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilo"
+          }
+        }
+      }
+    },
+    "permissions.health.read.title": {
+      "comment": "Health data card, analysis §15.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data we read"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okuyacağımız veriler"
+          }
+        }
+      }
+    },
+    "permissions.health.title": {
+      "comment": "Health permission title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect to Apple Health"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Sağlık ile bağlan"
+          }
+        }
+      }
+    },
+    "permissions.health.write.detail": {
+      "comment": "Health write types, analysis §15.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weight, water you drink, your meals' energy and macros"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilo, içtiğin su, öğünlerin enerjisi ve makroları"
+          }
+        }
+      }
+    },
+    "permissions.health.write.title": {
+      "comment": "Health data card, analysis §15.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data we write"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yazacağımız veriler"
+          }
+        }
+      }
+    },
+    "permissions.notNow": {
+      "comment": "Skips a permission step.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not now"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şimdi değil"
+          }
+        }
+      }
+    },
+    "permissions.notifications.allow": {
+      "comment": "Primary button; shows the system prompt.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow notifications"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirimlere izin ver"
+          }
+        }
+      }
+    },
+    "permissions.notifications.message": {
+      "comment": "Notification permission message.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We send meal, water and weigh-in reminders at times that suit you. You can change when and how often in Settings."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öğün, su ve tartı hatırlatmalarını senin saatlerine göre gönderiyoruz. Ne zaman ve ne sıklıkta alacağını Ayarlar'dan değiştirebilirsin."
+          }
+        }
+      }
+    },
+    "permissions.notifications.message.trial": {
+      "comment": "Notification permission message during a trial, analysis §10.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We'll let you know 2 days before your free trial ends. We also send meal, water and weigh-in reminders at times that suit you; you can change them all in Settings."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ücretsiz denemen bitmeden 2 gün önce haber veririz. Öğün, su ve tartı hatırlatmalarını da senin saatlerine göre göndeririz; hepsini Ayarlar'dan değiştirebilirsin."
+          }
+        }
+      }
+    },
+    "permissions.notifications.sample.meal.body": {
+      "comment": "Sample notification body.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Don't forget to log lunch. A photo is all it takes."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öğle yemeğini eklemeyi unutma. Fotoğraf çekmen yeterli."
+          }
+        }
+      }
+    },
+    "permissions.notifications.sample.meal.title": {
+      "comment": "Sample notification title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lunchtime"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öğle vakti"
+          }
+        }
+      }
+    },
+    "permissions.notifications.sample.trial.body": {
+      "comment": "Sample notification body.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your free trial ends in 2 days."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ücretsiz denemen 2 gün sonra bitiyor."
+          }
+        }
+      }
+    },
+    "permissions.notifications.sample.trial.title": {
+      "comment": "Sample notification title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trial reminder"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deneme hatırlatması"
+          }
+        }
+      }
+    },
+    "permissions.notifications.sample.water.body": {
+      "comment": "Sample notification body.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You're halfway to your water goal. One more glass?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Su hedefinin yarısındasın. Bir bardak daha?"
+          }
+        }
+      }
+    },
+    "permissions.notifications.sample.water.title": {
+      "comment": "Sample notification title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Water reminder"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Su hatırlatması"
+          }
+        }
+      }
+    },
+    "permissions.notifications.title": {
+      "comment": "Notification permission title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stay on track with reminders"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hatırlatıcılarla yolda kal"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

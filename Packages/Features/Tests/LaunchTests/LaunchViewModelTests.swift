@@ -8,68 +8,62 @@ import Testing
 struct LaunchViewModelTests {
     @Test("Starts by loading")
     func startsLoading() {
-        #expect(LaunchViewModel(profiles: StubProfiles(profile: nil)).state == .loading)
+        #expect(makeViewModel(access: .success(.onboarding)).state == .loading)
     }
 
-    @Test("Without a profile the user goes through onboarding")
-    func needsOnboarding() async {
-        let viewModel = LaunchViewModel(profiles: StubProfiles(profile: nil))
+    @Test(
+        "Opens what the access policy decides",
+        arguments: [
+            (AppAccess.onboarding, LaunchViewModel.State.onboarding),
+            (.paywall, .paywall),
+            (.permissionsSetup, .permissionsSetup),
+            (.full, .app(isReadOnly: false)),
+            (.readOnly, .app(isReadOnly: true)),
+        ]
+    )
+    func followsAccess(access: AppAccess, state: LaunchViewModel.State) async {
+        let viewModel = makeViewModel(access: .success(access))
 
         await viewModel.load()
 
-        #expect(viewModel.state == .onboarding)
-    }
-
-    @Test("With a profile the app opens")
-    func opensApp() async {
-        let viewModel = LaunchViewModel(profiles: StubProfiles(profile: .sample))
-
-        await viewModel.load()
-
-        #expect(viewModel.state == .app)
+        #expect(viewModel.state == state)
     }
 
     @Test("A profile that cannot be read shows a failure instead of restarting onboarding")
     func failure() async {
-        let viewModel = LaunchViewModel(profiles: StubProfiles(failure: true))
+        let viewModel = makeViewModel(access: .failure(StubError()))
 
         await viewModel.load()
 
         #expect(viewModel.state == .failed)
     }
 
-    @Test("Finishing onboarding opens the app")
-    func onboardingFinished() async {
-        let viewModel = LaunchViewModel(profiles: StubProfiles(profile: nil))
+    @Test("Finishing a step re-evaluates access, e.g. onboarding → paywall → setup → app")
+    func refreshAfterStep() async {
+        let access = AccessSequence([.onboarding, .paywall])
+        let viewModel = LaunchViewModel(resolveAccess: { try await access.next() })
         await viewModel.load()
 
-        viewModel.onboardingFinished()
+        await viewModel.stepFinished()
 
-        #expect(viewModel.state == .app)
+        #expect(viewModel.state == .paywall)
+    }
+
+    private func makeViewModel(access: Result<AppAccess, Error>) -> LaunchViewModel {
+        LaunchViewModel(resolveAccess: { try access.get() })
     }
 }
 
-private struct StubProfiles: UserProfileRepository {
-    struct Failure: Error {}
+private struct StubError: Error {}
 
-    var profile: UserProfile?
-    var failure = false
+private actor AccessSequence {
+    private var remaining: [AppAccess]
 
-    func currentProfile() async throws -> UserProfile? {
-        if failure {
-            throw Failure()
-        }
-        return profile
+    init(_ sequence: [AppAccess]) {
+        remaining = sequence
     }
 
-    func save(_: UserProfile) async throws {}
-}
-
-private extension UserProfile {
-    static let sample = UserProfile(
-        id: UUID(), sex: .female, birthDate: Date(timeIntervalSince1970: 0), heightCm: 165, unitSystem: .metric,
-        goal: .maintain, targetWeightKg: nil, weeklyPaceKg: nil, activityLevel: .sedentary,
-        exerciseFrequency: .none, dietPreference: .standard, obstacles: [],
-        createdAt: Date(timeIntervalSince1970: 0), updatedAt: Date(timeIntervalSince1970: 0)
-    )
+    func next() throws -> AppAccess {
+        remaining.removeFirst()
+    }
 }

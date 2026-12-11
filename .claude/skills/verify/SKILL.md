@@ -21,7 +21,9 @@ The task is done only when it prints `✔ verify passed`.
 3. `swiftlint lint --strict`: warnings fail too. The cache lives under `$TMPDIR` so it works inside the sandbox.
 4. `swift test` in `Packages/Domain` and `Packages/Data`: fast suites on macOS (Data uses an in-memory SwiftData store).
 5. `xcodegen generate`: `CalorieTracker.xcodeproj` is generated, never committed.
-6. `xcodebuild test -scheme CalorieTracker`: builds the app and runs every target in `schemes.CalorieTracker.test.targets` in `project.yml` (Domain, DataLayer, DesignSystem, Placeholder, Launch, Onboarding tests). Add every new test target there.
+6. `xcodebuild test -scheme CalorieTracker`: builds the app and runs every target in `schemes.CalorieTracker.test.targets` in `project.yml` (Domain, DataLayer, DesignSystem, Placeholder, Launch, Onboarding, Paywall, PermissionsSetup tests). Add every new test target there.
+
+After pulling a branch that changes `project.yml` or a `Package.swift`, regenerate before building in Xcode (`xcodegen generate`); the `.xcodeproj` is not in git, so a stale one fails with "Build input file cannot be found".
 
 ## Fast loops while working
 
@@ -45,7 +47,8 @@ cd Packages/Features && swift build --build-tests \
     -I Packages/Data/.build/out/Products/Debug-iphonesimulator \
     App/*.swift App/CompositionRoot/*.swift
   ```
-  View model and DesignSystem tests then compile but have not run: report them as unrun.
+  View model and DesignSystem tests then compile but have not run: report them as unrun. Type-check with and without `-D DEBUG -D USE_MOCK_SERVICES` (in zsh, spell the flags out; `$flags` is not word-split).
+- The sandbox blocks writing any `.git/config`, so SwiftPM cannot clone remote packages (RevenueCat). Ask the user to run `! cd <repo>/Packages/Data && swift package resolve` once (again after a version change), then build with `--skip-update`. Do not work around it by downloading archives.
 - `xcodebuild -quiet` hides test counts. Read them from the newest result bundle; inside the sandbox `xcresulttool` needs a writable home:
   ```bash
   R=$(ls -td ~/Library/Developer/Xcode/DerivedData/CalorieTracker-*/Logs/Test/*.xcresult | head -1)

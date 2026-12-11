@@ -11,6 +11,8 @@ let package = Package(
         .library(name: "Placeholder", targets: ["Placeholder"]),
         .library(name: "Launch", targets: ["Launch"]),
         .library(name: "Onboarding", targets: ["Onboarding"]),
+        .library(name: "Paywall", targets: ["Paywall"]),
+        .library(name: "PermissionsSetup", targets: ["PermissionsSetup"]),
     ],
     dependencies: [
         .package(path: "../Domain"),
@@ -60,6 +62,36 @@ let package = Package(
             name: "OnboardingTests",
             dependencies: [
                 "Onboarding",
+                .product(name: "Domain", package: "Domain"),
+            ]
+        ),
+        .target(
+            name: "Paywall",
+            dependencies: [
+                .product(name: "Domain", package: "Domain"),
+                .product(name: "DesignSystem", package: "DesignSystem"),
+            ],
+            resources: [.process("Resources")]
+        ),
+        .testTarget(
+            name: "PaywallTests",
+            dependencies: [
+                "Paywall",
+                .product(name: "Domain", package: "Domain"),
+            ]
+        ),
+        .target(
+            name: "PermissionsSetup",
+            dependencies: [
+                .product(name: "Domain", package: "Domain"),
+                .product(name: "DesignSystem", package: "DesignSystem"),
+            ],
+            resources: [.process("Resources")]
+        ),
+        .testTarget(
+            name: "PermissionsSetupTests",
+            dependencies: [
+                "PermissionsSetup",
                 .product(name: "Domain", package: "Domain"),
             ]
         ),

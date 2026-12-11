@@ -46,6 +46,10 @@
         }
     }
 
+    private struct PreviewAnalytics: AnalyticsTracker {
+        func track(_: AnalyticsEvent) {}
+    }
+
     @MainActor
     private func onboardingPreview(at step: OnboardingStep?, goal: Goal = .lose) -> OnboardingFlowView {
         var answers = OnboardingAnswers()
@@ -63,6 +67,7 @@
         let viewModel = OnboardingViewModel(
             drafts: store,
             completeOnboarding: CompleteOnboarding(profiles: store, weights: store, targets: store, drafts: store),
+            analytics: PreviewAnalytics(),
             onFinished: {}
         )
         // Brand name from APP_DISPLAY_NAME; not translated.

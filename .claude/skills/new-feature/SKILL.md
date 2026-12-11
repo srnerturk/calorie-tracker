@@ -31,6 +31,9 @@ App/CompositionRoot/AppContainer.swift          # add makeWaterViewModel()
 4. **View.** `public struct WaterView: View` holding `@State private var viewModel`, plus previews for light, dark and large Dynamic Type. Follow `design-to-swiftui`.
 5. **Strings.** Add keys to the target's `Localizable.xcstrings` with **every** language in `CFBundleLocalizations` (`tr`, `en`). Use semantic keys (`water.add.button`), never a sentence as the key.
 6. **Wiring.** In `AppContainer`, build the concrete repository (from Data, or a mock under `#if USE_MOCK_SERVICES`) and add `makeWaterViewModel()`. Add the product to `targets.CalorieTracker.dependencies` and the test target to `schemes.CalorieTracker.test.targets` in `project.yml`.
+   - Pass ports, not concrete types, and an `analytics: AnalyticsTracker` when the analysis (§17) lists events for the feature. Test events with a recording tracker in the test target.
+   - Create view models once in `AppRootView.init` into `@State`, never inside `body` or a view builder closure.
+   - **A whole-screen stage of the launch flow** (like onboarding, paywall, permission setup) is not a `Route`: give its view model an `onFinished`/`onAccessGranted` closure, wire it to `launchViewModel.stepFinished()`, and let `AccessPolicy` (Domain) decide what comes next. Add a case to `AppAccess` and `LaunchViewModel.State` if the stage is new.
 7. **Navigation (pushed screens only).** Add `case water` to `Route` in `Navigation/AppRouter.swift`, then in `AppRootView` add `.navigationDestination(for: Route.self) { route in switch route { case .water: WaterView(...) } }` (the first route adds the modifier itself). Sheets and full-screen covers stay local to the presenting view.
 8. Run `verify`.
 

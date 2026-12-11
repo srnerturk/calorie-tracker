@@ -1,0 +1,42 @@
+{
+  "sourceLanguage": "en",
+  "version": "1.0",
+  "strings": {
+    "notification.trialEnd.title": {
+      "comment": "Trial reminder title, analysis §10.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your free trial ends in 2 days"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ücretsiz denemen 2 gün sonra bitiyor"
+          }
+        }
+      }
+    },
+    "notification.trialEnd.body": {
+      "comment": "Trial reminder body; non-judgmental, analysis §10.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you don't want to continue, you can cancel in the App Store. Shall we keep going towards your goal?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devam etmek istemiyorsan App Store'dan iptal edebilirsin. Hedefine birlikte devam edelim mi?"
+          }
+        }
+      }
+    }
+  }
+}

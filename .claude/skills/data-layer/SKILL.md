@@ -47,6 +47,21 @@ let foodAnalysis: FoodAnalysisService = LiveFoodAnalysisService(baseURL: config.
 #endif
 ```
 
+- Config values reach the app through `App/Resources/Info.plist` (`$(XCCONFIG_KEY)`) and `App/CompositionRoot/AppConfiguration.swift`, never by reading xcconfig in packages.
+
+## Third-party SDKs and Apple frameworks (RevenueCat, UserNotifications, HealthKit, Keychain)
+
+Example: `Services/Subscriptions/` (analysis §11).
+
+- **Keep SDK types inside the adapter.** Copy what you need into an internal snapshot struct (`EntitlementSnapshot`, `PackageSnapshot`) and map it to Domain in a pure `enum …Mapping`. Test the mapping; the adapter itself is a thin, untested shell, because SDK objects cannot be built in tests.
+- Same for system requests: build identifiers and trigger components in a pure helper (`TrialReminderRequest`) and test that.
+- Testable logic around a system store goes behind an internal protocol with an in-memory test double (`SecureValueStore` for the Keychain in `InstallationID`).
+- Guard scope with a test when the analysis lists what may be requested (e.g. `HealthKitAuthorizationService.readIdentifiers` must equal §15).
+- Permission adapters treat failure as refusal and return a value; they never throw into the UI (§19).
+- User-visible text produced in Data (notification content) lives in `Sources/DataLayer/Resources/Localizable.xcstrings`.
+- Pin remote packages with `exact:` (Package.resolved is not committed). Global SDK setup (`Purchases.configure`) is a `static` on the adapter, called once by the composition root.
+- Identity: `InstallationID.current()` is the anonymous user ID shared by RevenueCat and the backend (analysis §1.1, §14.1). Never generate another one.
+
 ## Rules
 
 - SwiftData types never appear in Domain or Features signatures.
