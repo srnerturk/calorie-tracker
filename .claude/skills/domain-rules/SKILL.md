@@ -22,6 +22,11 @@ The rules themselves live only in `docs/kalori-takip-mvp-is-analizi.md`; this sk
 | Height/weight input ranges | §5.1 | `Safety/BodyMeasurementLimits.swift` |
 | Onboarding order, skipped screens, required answers, where safety rules stop the flow | §5.1, §5.3 | `Onboarding/OnboardingFlow.swift`. Activity comes **before** pace (the pace screen needs TDEE for the §6.4 floor; product decision 2026-12-11) |
 | Finishing onboarding (weight, targets, then profile last) | §5, §13 | `UseCases/CompleteOnboarding.swift` |
+| What the app opens: onboarding, paywall, one-time permission setup, full, read-only (unknown subscription → read-only, never locked out) | §5.1 notes, §11.2 | `Access/AccessPolicy.swift`; `UseCases/ResolveAppAccess.swift` |
+| Subscription status and access; offers, yearly preselected, price per month | §11 | `Subscription/SubscriptionStatus.swift`, `Subscription/SubscriptionOffer.swift` |
+| Trial timeline on the paywall (reminder day = trial − 2) | §11.1 | `Subscription/PaywallTimeline.swift` |
+| Trial-end reminder: 10:00 two days before the end, none if past | §10 | `Subscription/TrialReminderPolicy.swift`; `UseCases/ScheduleTrialReminder.swift` |
+| Analytics event names and properties (no health values) | §17 | `Analytics/AnalyticsEvent.swift`, tested as a contract |
 | Plan recalculation, 2 kg prompt | §6.7 | `Plan/PlanRecalculationPolicy.swift` |
 | Default meal by time of day | §7.2 | `Meals/MealTypeResolver.swift` |
 | Proportional portion scaling | §8.2 | `Meals/PortionScaler.swift` |
