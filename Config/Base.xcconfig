@@ -15,5 +15,10 @@ LOCALIZATION_PREFERS_STRING_CATALOGS = YES
 ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
 ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor
 
+// Legal pages linked from the paywall (analysis §11.4). Placeholders until the real URLs exist (analysis §20).
+// `$()` stops xcconfig from reading `//` as a comment.
+TERMS_URL = https:/$()/example.com/terms
+PRIVACY_URL = https:/$()/example.com/privacy
+
 // Real values live in Secrets.xcconfig (git-ignored). Copy Secrets.xcconfig.example to create it.
 #include? "Secrets.xcconfig"

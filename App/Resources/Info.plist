@@ -12,5 +12,17 @@
 		<string>en</string>
 		<string>tr</string>
 	</array>
+	<!-- Values from Config/*.xcconfig; read by AppConfiguration. -->
+	<key>RevenueCatPublicAPIKey</key>
+	<string>$(REVENUECAT_PUBLIC_API_KEY)</string>
+	<key>TermsURL</key>
+	<string>$(TERMS_URL)</string>
+	<key>PrivacyURL</key>
+	<string>$(PRIVACY_URL)</string>
+	<!-- English base text; translations in App/Resources/InfoPlist.xcstrings. -->
+	<key>NSHealthShareUsageDescription</key>
+	<string>We read your weight from Apple Health so your progress stays up to date.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>We save your weight, water and each meal's energy and macros to Apple Health.</string>
 </dict>
 </plist>

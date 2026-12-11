@@ -1,0 +1,42 @@
+{
+  "sourceLanguage": "en",
+  "version": "1.0",
+  "strings": {
+    "NSHealthShareUsageDescription": {
+      "comment": "Apple Health read permission, analysis §15.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We read your weight from Apple Health so your progress stays up to date."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlerlemen güncel kalsın diye kilonu Apple Sağlık'tan okuruz."
+          }
+        }
+      }
+    },
+    "NSHealthUpdateUsageDescription": {
+      "comment": "Apple Health write permission, analysis §15.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We save your weight, water and each meal's energy and macros to Apple Health."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilonu, içtiğin suyu ve her öğünün enerji ve makrolarını Apple Sağlık'a kaydederiz."
+          }
+        }
+      }
+    }
+  }
+}

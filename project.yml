@@ -36,6 +36,7 @@ targets:
       base:
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_FILE: App/Resources/Info.plist
+        CODE_SIGN_ENTITLEMENTS: App/Resources/CalorieTracker.entitlements
         INFOPLIST_KEY_CFBundleDisplayName: $(APP_DISPLAY_NAME)
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
@@ -52,6 +53,8 @@ targets:
           - Placeholder
           - Launch
           - Onboarding
+          - Paywall
+          - PermissionsSetup
 
 schemes:
   CalorieTracker:
@@ -70,5 +73,7 @@ schemes:
         - package: Features/PlaceholderTests
         - package: Features/LaunchTests
         - package: Features/OnboardingTests
+        - package: Features/PaywallTests
+        - package: Features/PermissionsSetupTests
     archive:
       config: Release
