@@ -1,0 +1,624 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "paywall.alert.nothingToRestore.message": {
+      "comment": "Alert message.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We couldn't find an active subscription for this Apple ID."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu Apple kimliğinde aktif bir abonelik bulamadık."
+          }
+        }
+      }
+    },
+    "paywall.alert.nothingToRestore.title": {
+      "comment": "Alert title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No subscription to restore"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geri yüklenecek abonelik yok"
+          }
+        }
+      }
+    },
+    "paywall.alert.purchaseFailed.title": {
+      "comment": "Alert title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The purchase couldn't be completed"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satın alma tamamlanamadı"
+          }
+        }
+      }
+    },
+    "paywall.alert.restoreFailed.title": {
+      "comment": "Alert title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't restore purchases"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geri yükleme tamamlanamadı"
+          }
+        }
+      }
+    },
+    "paywall.alert.tryAgain": {
+      "comment": "Alert message after a failed purchase or restore.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You haven't been charged. Please try again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ücret alınmadı. Lütfen tekrar dene."
+          }
+        }
+      }
+    },
+    "paywall.cta.subscribe": {
+      "comment": "Purchase button without a trial.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subscribe"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abone ol"
+          }
+        }
+      }
+    },
+    "paywall.cta.trial": {
+      "comment": "Purchase button when the package has a trial for this user.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start free trial"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ücretsiz denemeyi başlat"
+          }
+        }
+      }
+    },
+    "paywall.feature.photo": {
+      "comment": "Paywall feature.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instant calories from a photo"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğrafla anında kalori"
+          }
+        }
+      }
+    },
+    "paywall.feature.plan": {
+      "comment": "Paywall feature.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personal calorie and macro plan"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kişisel kalori ve makro planı"
+          }
+        }
+      }
+    },
+    "paywall.feature.reminders": {
+      "comment": "Paywall feature.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smart reminders"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akıllı hatırlatıcılar"
+          }
+        }
+      }
+    },
+    "paywall.feature.tracking": {
+      "comment": "Paywall feature.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Water and weight tracking"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Su ve kilo takibi"
+          }
+        }
+      }
+    },
+    "paywall.loadFailed.message": {
+      "comment": "Offer load failure message.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check your internet connection and try again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İnternet bağlantını kontrol edip tekrar dene."
+          }
+        }
+      }
+    },
+    "paywall.loadFailed.title": {
+      "comment": "Shown when offers fail to load.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load the plans"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paketler yüklenemedi"
+          }
+        }
+      }
+    },
+    "paywall.offer.bestValue": {
+      "comment": "Badge on the yearly package.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Best value"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En avantajlı"
+          }
+        }
+      }
+    },
+    "paywall.offer.perMonth": {
+      "comment": "Under the yearly package's monthly price.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "per month"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "aylık"
+          }
+        }
+      }
+    },
+    "paywall.offer.perWeek": {
+      "comment": "Under the weekly package's price.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "per week"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "haftalık"
+          }
+        }
+      }
+    },
+    "paywall.offer.trial %lld %@": {
+      "comment": "Arguments: trial days, price per period.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld day free, then %2$@"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld days free, then %2$@"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld gün ücretsiz, sonra %2$@"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld gün ücretsiz, sonra %2$@"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "paywall.offer.weekly": {
+      "comment": "Package name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekly"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haftalık"
+          }
+        }
+      }
+    },
+    "paywall.offer.yearly": {
+      "comment": "Package name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yearly"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yıllık"
+          }
+        }
+      }
+    },
+    "paywall.price.perWeek %@": {
+      "comment": "Store price per week.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@/week"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@/hafta"
+          }
+        }
+      }
+    },
+    "paywall.price.perYear %@": {
+      "comment": "Store price per year.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@/year"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@/yıl"
+          }
+        }
+      }
+    },
+    "paywall.privacy": {
+      "comment": "Footer link.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gizlilik"
+          }
+        }
+      }
+    },
+    "paywall.restore": {
+      "comment": "Footer button.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore purchases"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satın alımları geri yükle"
+          }
+        }
+      }
+    },
+    "paywall.retry": {
+      "comment": "Retry button.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekrar dene"
+          }
+        }
+      }
+    },
+    "paywall.terms": {
+      "comment": "Footer link.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terms of Use"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kullanım Koşulları"
+          }
+        }
+      }
+    },
+    "paywall.terms.paid %@": {
+      "comment": "Renewal terms without a trial (Guideline 3.1.2). Argument: price per period.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your subscription starts now at %@. It renews automatically unless cancelled at least 24 hours before the end of the period; you can cancel any time in your App Store account settings."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abonelik %@ olarak hemen başlar. Dönem bitiminden en az 24 saat önce iptal edilmedikçe otomatik yenilenir; App Store hesap ayarlarından istediğin zaman iptal edebilirsin."
+          }
+        }
+      }
+    },
+    "paywall.terms.trial %@": {
+      "comment": "Renewal terms with a trial (Guideline 3.1.2). Argument: price per period.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you don't cancel before the trial ends, your subscription starts at %@. It renews automatically unless cancelled at least 24 hours before the end of the period; you can cancel any time in your App Store account settings."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deneme süresi bitmeden iptal etmezsen abonelik %@ olarak başlar. Dönem bitiminden en az 24 saat önce iptal edilmedikçe otomatik yenilenir; App Store hesap ayarlarından istediğin zaman iptal edebilirsin."
+          }
+        }
+      }
+    },
+    "paywall.timeline.charge.detail": {
+      "comment": "Trial timeline: charge milestone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subscription starts"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abonelik başlar"
+          }
+        }
+      }
+    },
+    "paywall.timeline.day %lld": {
+      "comment": "Trial timeline: day number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day %lld"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld. gün"
+          }
+        }
+      }
+    },
+    "paywall.timeline.reminder.detail": {
+      "comment": "Trial timeline: reminder milestone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminder notification"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hatırlatma bildirimi"
+          }
+        }
+      }
+    },
+    "paywall.timeline.today": {
+      "comment": "Trial timeline: first milestone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugün"
+          }
+        }
+      }
+    },
+    "paywall.timeline.today.detail": {
+      "comment": "Trial timeline: what starts today.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full access to every feature"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm özelliklere erişim"
+          }
+        }
+      }
+    },
+    "paywall.title": {
+      "comment": "Paywall headline.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything's ready to reach your goal"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedefine ulaşmak için her şey hazır"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -1,19 +1,25 @@
 import DesignSystem
 import SwiftUI
 
-/// Shows onboarding or the app depending on whether a profile exists.
-public struct LaunchView<Onboarding: View, App: View>: View {
+/// Shows onboarding, the paywall, the permission setup or the app, as ``LaunchViewModel`` decides.
+public struct LaunchView<Onboarding: View, Paywall: View, Setup: View, App: View>: View {
     @State private var viewModel: LaunchViewModel
     private let onboarding: () -> Onboarding
-    private let app: () -> App
+    private let paywall: () -> Paywall
+    private let permissionsSetup: () -> Setup
+    private let app: (_ isReadOnly: Bool) -> App
 
     public init(
         viewModel: LaunchViewModel,
         @ViewBuilder onboarding: @escaping () -> Onboarding,
-        @ViewBuilder app: @escaping () -> App
+        @ViewBuilder paywall: @escaping () -> Paywall,
+        @ViewBuilder permissionsSetup: @escaping () -> Setup,
+        @ViewBuilder app: @escaping (_ isReadOnly: Bool) -> App
     ) {
         _viewModel = State(initialValue: viewModel)
         self.onboarding = onboarding
+        self.paywall = paywall
+        self.permissionsSetup = permissionsSetup
         self.app = app
     }
 
@@ -25,8 +31,12 @@ public struct LaunchView<Onboarding: View, App: View>: View {
                 ProgressView().tint(AppColor.accent.color)
             case .onboarding:
                 onboarding()
-            case .app:
-                app()
+            case .paywall:
+                paywall()
+            case .permissionsSetup:
+                permissionsSetup()
+            case let .app(isReadOnly):
+                app(isReadOnly)
             case .failed:
                 LaunchFailureView { Task { await viewModel.load() } }
             }

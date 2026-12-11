@@ -31,7 +31,7 @@ public final class OnboardingViewModel {
     public private(set) var answers = OnboardingAnswers()
     /// Bound to the onboarding `NavigationStack`; empty means the welcome screen.
     public var path: [OnboardingScreen] = [] {
-        didSet { saveDraft() }
+        didSet { pathChanged() }
     }
 
     public var sheet: OnboardingSheet?
@@ -48,6 +48,7 @@ public final class OnboardingViewModel {
     private let locale: Locale
     private let now: @Sendable () -> Date
     private let pause: @Sendable (Duration) async throws -> Void
+    private let analytics: AnalyticsTracker
     private let onFinished: @MainActor () -> Void
 
     /// - Parameter pause: waits between preparation steps; tests pass one that returns at once.
@@ -58,6 +59,7 @@ public final class OnboardingViewModel {
         locale: Locale = .current,
         now: @escaping @Sendable () -> Date = Date.init,
         pause: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) },
+        analytics: AnalyticsTracker,
         onFinished: @escaping @MainActor () -> Void
     ) {
         flow = OnboardingFlow(calendar: calendar)
@@ -68,6 +70,7 @@ public final class OnboardingViewModel {
         self.locale = locale
         self.now = now
         self.pause = pause
+        self.analytics = analytics
         self.onFinished = onFinished
     }
 
@@ -277,6 +280,9 @@ public final class OnboardingViewModel {
         do {
             try await completeOnboarding(answers, plan: plan)
             state = .completed
+            if let goal = answers.goal {
+                analytics.track(.onboardingCompleted(goal: goal, weeklyPaceKg: answers.planInput?.weeklyPaceKg))
+            }
             onFinished()
         } catch {
             state = .saveFailed
@@ -300,8 +306,19 @@ public final class OnboardingViewModel {
         }
     }
 
-    private func saveDraft() {
+    /// Records the screen shown (analysis §17) and saves the draft there. Nothing happens while restoring.
+    private func pathChanged() {
         guard state == .inProgress else { return }
+        if let step = path.last?.step {
+            analytics.track(.onboardingStepViewed(step: step, index: path.count))
+            if step == .planResult {
+                analytics.track(.planResultViewed)
+            }
+        }
+        saveDraft()
+    }
+
+    private func saveDraft() {
         let draft = OnboardingDraft(answers: answers, currentStep: currentStep)
         let drafts = drafts
         pendingDraftSave = Task {
