@@ -69,6 +69,18 @@ public enum Typography: Sendable {
         }
     }
 
+    /// Letter spacing in pt, from the design's CSS `letter-spacing`.
+    var tracking: CGFloat {
+        switch self {
+        case .numericXL: -3
+        case .numericL: -1.5
+        case .largeTitle: -0.8
+        case .title: -0.7
+        case .title2: -0.4
+        default: 0
+        }
+    }
+
     var usesMonospacedDigits: Bool {
         switch self {
         case .numericXL, .numericL: true
@@ -97,6 +109,8 @@ private struct TypographyModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         let font = Font.system(size: size, weight: weight ?? style.weight)
-        content.font(style.usesMonospacedDigits ? font.monospacedDigit() : font)
+        content
+            .font(style.usesMonospacedDigits ? font.monospacedDigit() : font)
+            .tracking(style.tracking)
     }
 }

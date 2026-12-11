@@ -32,6 +32,16 @@ struct AppColorTests {
         .init(token: .destructive, lightHex: 0xD92D20, darkHex: 0xFF6B5E),
         .init(token: .destructiveSoft, lightHex: 0xFDECEA, darkHex: 0x3A1D1B),
         .init(token: .fill, lightHex: 0xF1F2EE, darkHex: 0x24272C),
+        // Onboarding screens. Dark values from the dark artboards where one exists (track, waterSoft, onAccent),
+        // otherwise derived; pending design sign-off.
+        .init(token: .accentStrong, lightHex: 0x0F6B3B, darkHex: 0x6EDDA2),
+        .init(token: .onAccent, lightHex: 0xFFFFFF, darkHex: 0x06140C),
+        .init(token: .track, lightHex: 0xE4E5E0, darkHex: 0x2C3036),
+        .init(token: .controlBorder, lightHex: 0xD5D7D1, darkHex: 0x3D4148),
+        .init(token: .waterSoft, lightHex: 0xE6F0FE, darkHex: 0x13243D),
+        .init(token: .proteinSoft, lightHex: 0xECE8FF, darkHex: 0x241E3D),
+        .init(token: .carbsSoft, lightHex: 0xFCF1CC, darkHex: 0x33290F),
+        .init(token: .fatSoft, lightHex: 0xFBE3EB, darkHex: 0x3A1C27),
     ]
 
     @Test("Every token in the style summary is covered")
