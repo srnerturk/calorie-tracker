@@ -1,5 +1,6 @@
-/// The onboarding screens in analysis order (§5.1). Health and notification permission, account and
-/// paywall screens join this list when those features are built.
+/// The onboarding screens in analysis order (§5.1), except that activity comes before pace: the pace
+/// screen needs TDEE to apply the minimum calorie floor (§6.4). Health and notification permission,
+/// account and paywall screens join this list when those features are built.
 public enum OnboardingStep: CaseIterable, Sendable {
     case welcome
     case goal
@@ -8,8 +9,8 @@ public enum OnboardingStep: CaseIterable, Sendable {
     case height
     case currentWeight
     case targetWeight
-    case pace
     case activity
+    case pace
     case exercise
     case diet
     case obstacles
@@ -20,8 +21,8 @@ public enum OnboardingStep: CaseIterable, Sendable {
     /// Screens that ask a question and show the progress bar.
     var isQuestion: Bool {
         switch self {
-        case .goal, .sex, .birthDate, .height, .currentWeight, .targetWeight, .pace,
-             .activity, .exercise, .diet, .obstacles:
+        case .goal, .sex, .birthDate, .height, .currentWeight, .targetWeight, .activity,
+             .pace, .exercise, .diet, .obstacles:
             true
         case .welcome, .howItWorks, .preparing, .planResult:
             false

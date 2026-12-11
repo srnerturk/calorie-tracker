@@ -3,6 +3,8 @@ import Foundation
 import Testing
 
 /// Analysis §5.1 (order, conditional screens) and §5.3 (where the safety rules stop the flow).
+/// Activity comes before pace, unlike the analysis table: the pace screen needs TDEE to apply the §6.4 floor
+/// (decided 2026-12-11).
 @Suite("OnboardingFlow")
 struct OnboardingFlowTests {
     private let calendar = Calendar(identifier: .gregorian)
@@ -14,8 +16,8 @@ struct OnboardingFlowTests {
     @Test("All screens in the analysis order when the goal involves a weight change", arguments: [Goal.lose, .gain])
     func stepsWithWeightChange(goal: Goal) {
         #expect(flow.steps(for: .complete(goal: goal)) == [
-            .welcome, .goal, .sex, .birthDate, .height, .currentWeight, .targetWeight, .pace,
-            .activity, .exercise, .diet, .obstacles, .howItWorks, .preparing, .planResult,
+            .welcome, .goal, .sex, .birthDate, .height, .currentWeight, .targetWeight, .activity,
+            .pace, .exercise, .diet, .obstacles, .howItWorks, .preparing, .planResult,
         ])
     }
 
@@ -126,9 +128,22 @@ struct OnboardingFlowTests {
         #expect(destination == .targetBelowHealthyBMI(suggestedMinimumKg: 59))
     }
 
-    @Test("A healthy target continues to the pace screen")
+    @Test("A healthy target continues to the activity screen")
     func healthyTargetContinues() {
-        #expect(flow.destination(after: .targetWeight, answers: .complete(goal: .lose), today: today) == .step(.pace))
+        let destination = flow.destination(after: .targetWeight, answers: .complete(goal: .lose), today: today)
+
+        #expect(destination == .step(.activity))
+    }
+
+    @Test("Activity leads to the pace screen when the goal changes weight")
+    func activityBeforePace() {
+        #expect(flow.destination(after: .activity, answers: .complete(goal: .lose), today: today) == .step(.pace))
+    }
+
+    @Test("Activity leads to exercise when maintaining")
+    func activityToExerciseWhenMaintaining() {
+        #expect(flow
+            .destination(after: .activity, answers: .complete(goal: .maintain), today: today) == .step(.exercise))
     }
 
     @Test("The plan result is the last screen of this flow")
