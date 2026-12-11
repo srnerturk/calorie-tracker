@@ -50,6 +50,8 @@ targets:
         products:
           - Navigation
           - Placeholder
+          - Launch
+          - Onboarding
 
 schemes:
   CalorieTracker:
@@ -63,7 +65,10 @@ schemes:
       gatherCoverageData: true
       targets:
         - package: Domain/DomainTests
+        - package: Data/DataLayerTests
         - package: DesignSystem/DesignSystemTests
         - package: Features/PlaceholderTests
+        - package: Features/LaunchTests
+        - package: Features/OnboardingTests
     archive:
       config: Release

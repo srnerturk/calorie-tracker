@@ -1,0 +1,2556 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "onboarding.activity.extraActive.subtitle": {
+      "comment": "Activity option description.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heavy physical work and intense training"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ağır fiziksel iş ve yoğun antrenman"
+          }
+        }
+      }
+    },
+    "onboarding.activity.extraActive.title": {
+      "comment": "Activity option.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extremely active"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aşırı aktif"
+          }
+        }
+      }
+    },
+    "onboarding.activity.lightlyActive.subtitle": {
+      "comment": "Activity option description.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light walking every day"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günlük hafif yürüyüş"
+          }
+        }
+      }
+    },
+    "onboarding.activity.lightlyActive.title": {
+      "comment": "Activity option.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lightly active"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az aktif"
+          }
+        }
+      }
+    },
+    "onboarding.activity.moderatelyActive.subtitle": {
+      "comment": "Activity option description.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On your feet at work or regular light exercise"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayakta geçen iş veya düzenli hafif egzersiz"
+          }
+        }
+      }
+    },
+    "onboarding.activity.moderatelyActive.title": {
+      "comment": "Activity option.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moderately active"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orta aktif"
+          }
+        }
+      }
+    },
+    "onboarding.activity.sedentary.subtitle": {
+      "comment": "Activity option description.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desk job, very little walking"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masa başı iş, çok az yürüyüş"
+          }
+        }
+      }
+    },
+    "onboarding.activity.sedentary.title": {
+      "comment": "Activity option.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sedentary"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hareketsiz"
+          }
+        }
+      }
+    },
+    "onboarding.activity.subtitle": {
+      "comment": "Activity question subtitle.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Think of a typical day, not counting exercise."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Egzersiz hariç, sıradan bir günü düşün."
+          }
+        }
+      }
+    },
+    "onboarding.activity.title": {
+      "comment": "Activity question title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How active are you day to day?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günlük aktivite seviyen nasıl?"
+          }
+        }
+      }
+    },
+    "onboarding.activity.veryActive.subtitle": {
+      "comment": "Activity option description.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Physical work or training almost every day"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fiziksel iş veya neredeyse her gün antrenman"
+          }
+        }
+      }
+    },
+    "onboarding.activity.veryActive.title": {
+      "comment": "Activity option.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Very active"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çok aktif"
+          }
+        }
+      }
+    },
+    "onboarding.back": {
+      "comment": "Accessibility label of the round back button.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geri"
+          }
+        }
+      }
+    },
+    "onboarding.birthDate.age %lld": {
+      "comment": "Age shown under the date picker.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "You're %lld year old"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "You're %lld years old"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld yaşındasın"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld yaşındasın"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "onboarding.birthDate.picker": {
+      "comment": "Accessibility label of the date picker.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date of birth"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğum tarihi"
+          }
+        }
+      }
+    },
+    "onboarding.birthDate.subtitle": {
+      "comment": "Birth date question subtitle.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your age affects your daily energy needs."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yaşın, günlük enerji ihtiyacını etkiler."
+          }
+        }
+      }
+    },
+    "onboarding.birthDate.title": {
+      "comment": "Birth date question title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When were you born?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğum tarihin ne zaman?"
+          }
+        }
+      }
+    },
+    "onboarding.continue": {
+      "comment": "Primary button that moves to the next onboarding screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devam"
+          }
+        }
+      }
+    },
+    "onboarding.currentWeight.accessibility": {
+      "comment": "Accessibility label of the weight ruler.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current weight"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mevcut kilo"
+          }
+        }
+      }
+    },
+    "onboarding.currentWeight.subtitle": {
+      "comment": "Current weight question subtitle.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We'll use it to calculate your daily calorie needs."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günlük kalori ihtiyacını hesaplamak için kullanacağız."
+          }
+        }
+      }
+    },
+    "onboarding.currentWeight.title": {
+      "comment": "Current weight question title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's your current weight?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şu anki kilon kaç?"
+          }
+        }
+      }
+    },
+    "onboarding.diet.pescatarian.subtitle": {
+      "comment": "Diet option description.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fish but no meat"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Et yok, balık var"
+          }
+        }
+      }
+    },
+    "onboarding.diet.pescatarian.title": {
+      "comment": "Diet option.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pescatarian"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pesketaryen"
+          }
+        }
+      }
+    },
+    "onboarding.diet.standard.subtitle": {
+      "comment": "Diet option description.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I eat everything"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her şeyden yerim"
+          }
+        }
+      }
+    },
+    "onboarding.diet.standard.title": {
+      "comment": "Diet option.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standard"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standart"
+          }
+        }
+      }
+    },
+    "onboarding.diet.subtitle": {
+      "comment": "Diet question subtitle.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We take it into account when recognising your food."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yemekleri tanırken bunu dikkate alırız."
+          }
+        }
+      }
+    },
+    "onboarding.diet.title": {
+      "comment": "Diet question title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do you follow a particular diet?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beslenme tercihin var mı?"
+          }
+        }
+      }
+    },
+    "onboarding.diet.vegan.subtitle": {
+      "comment": "Diet option description.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No animal products"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hayvansal ürün yok"
+          }
+        }
+      }
+    },
+    "onboarding.diet.vegan.title": {
+      "comment": "Diet option.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vegan"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vegan"
+          }
+        }
+      }
+    },
+    "onboarding.diet.vegetarian.subtitle": {
+      "comment": "Diet option description.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No meat or fish"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Et ve balık yok"
+          }
+        }
+      }
+    },
+    "onboarding.diet.vegetarian.title": {
+      "comment": "Diet option.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vegetarian"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vejetaryen"
+          }
+        }
+      }
+    },
+    "onboarding.exercise.fivePlus": {
+      "comment": "Exercise option: five or more days.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5+"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5+"
+          }
+        }
+      }
+    },
+    "onboarding.exercise.none": {
+      "comment": "Exercise option: no days.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "0"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "0"
+          }
+        }
+      }
+    },
+    "onboarding.exercise.oneToTwo": {
+      "comment": "Exercise option: one to two days.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1–2"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1–2"
+          }
+        }
+      }
+    },
+    "onboarding.exercise.subtitle": {
+      "comment": "Exercise question subtitle.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Walking, running, gym, pilates… it all counts."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yürüyüş, koşu, spor salonu, pilates… hepsi sayılır."
+          }
+        }
+      }
+    },
+    "onboarding.exercise.threeToFour": {
+      "comment": "Exercise option: three to four days.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3–4"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3–4"
+          }
+        }
+      }
+    },
+    "onboarding.exercise.title": {
+      "comment": "Exercise question title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How many days a week do you exercise?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haftada kaç gün egzersiz yapıyorsun?"
+          }
+        }
+      }
+    },
+    "onboarding.exercise.unit": {
+      "comment": "Unit under each exercise option.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "days / week"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "gün / hafta"
+          }
+        }
+      }
+    },
+    "onboarding.goal.gain.subtitle": {
+      "comment": "Goal option description.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A calorie surplus to build muscle and weight"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kas ve kilo kazanımı için kalori fazlası"
+          }
+        }
+      }
+    },
+    "onboarding.goal.gain.title": {
+      "comment": "Goal option.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gain weight"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilo almak"
+          }
+        }
+      }
+    },
+    "onboarding.goal.lose.subtitle": {
+      "comment": "Goal option description.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At a healthy pace with a controlled calorie deficit"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrollü kalori açığıyla sağlıklı bir tempoda"
+          }
+        }
+      }
+    },
+    "onboarding.goal.lose.title": {
+      "comment": "Goal option.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lose weight"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilo vermek"
+          }
+        }
+      }
+    },
+    "onboarding.goal.maintain.subtitle": {
+      "comment": "Goal option description.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep your current shape with balanced eating"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dengeli beslenerek mevcut formunu sürdür"
+          }
+        }
+      }
+    },
+    "onboarding.goal.maintain.title": {
+      "comment": "Goal option.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maintain my weight"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilomu korumak"
+          }
+        }
+      }
+    },
+    "onboarding.goal.subtitle": {
+      "comment": "Goal question subtitle.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We'll tailor your plan to it. You can change it later."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planını buna göre kişiselleştireceğiz. Daha sonra değiştirebilirsin."
+          }
+        }
+      }
+    },
+    "onboarding.goal.title": {
+      "comment": "Goal question title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's your goal?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedefin ne?"
+          }
+        }
+      }
+    },
+    "onboarding.height.accessibility": {
+      "comment": "Accessibility label of the height ruler.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Height"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boy"
+          }
+        }
+      }
+    },
+    "onboarding.height.subtitle": {
+      "comment": "Height question subtitle.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To calculate your body mass index and calorie needs."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vücut kitle indeksini ve kalori ihtiyacını hesaplamak için."
+          }
+        }
+      }
+    },
+    "onboarding.height.title": {
+      "comment": "Height question title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How tall are you?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boyun kaç?"
+          }
+        }
+      }
+    },
+    "onboarding.howItWorks.continue": {
+      "comment": "How-it-works button.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Got it"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anladım"
+          }
+        }
+      }
+    },
+    "onboarding.howItWorks.note": {
+      "comment": "Info note under the steps.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimates are approximate. We'll check with you on anything we're unsure about."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tahminler yaklaşık değerlerdir. Emin olmadığımız kalemleri sana ayrıca soruyoruz."
+          }
+        }
+      }
+    },
+    "onboarding.howItWorks.photo.message": {
+      "comment": "How-it-works step 1 description.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frame your plate and let AI recognise the foods and portions."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabağını kadraja al; yapay zekâ yemekleri ve porsiyonları tanısın."
+          }
+        }
+      }
+    },
+    "onboarding.howItWorks.photo.title": {
+      "comment": "How-it-works step 1.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snap a photo"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğrafını çek"
+          }
+        }
+      }
+    },
+    "onboarding.howItWorks.review.message": {
+      "comment": "How-it-works step 2 description.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review the estimates and fix a portion with one tap if needed."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tahminleri gözden geçir, gerekirse porsiyonu tek dokunuşla düzelt."
+          }
+        }
+      }
+    },
+    "onboarding.howItWorks.review.title": {
+      "comment": "How-it-works step 2.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check and save"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrol et, kaydet"
+          }
+        }
+      }
+    },
+    "onboarding.howItWorks.subtitle": {
+      "comment": "How-it-works subtitle.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Counting calories now takes seconds."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalori saymak artık birkaç saniye sürüyor."
+          }
+        }
+      }
+    },
+    "onboarding.howItWorks.title": {
+      "comment": "How-it-works title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Here's how it works"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Böyle çalışıyor"
+          }
+        }
+      }
+    },
+    "onboarding.howItWorks.track.message": {
+      "comment": "How-it-works step 3 description.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Track calories, macros, water and weight on one screen."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalori, makro, su ve kilonu tek ekranda takip et."
+          }
+        }
+      }
+    },
+    "onboarding.howItWorks.track.title": {
+      "comment": "How-it-works step 3.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get closer to your goal"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedefine yaklaş"
+          }
+        }
+      }
+    },
+    "onboarding.losingNotAdvised.message %@ %@ %@": {
+      "comment": "Arguments: height, current weight, BMI.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At %1$@ tall, %2$@ means a body mass index of %3$@, below the healthy range. You can choose to maintain or gain weight instead."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ boy için %2$@, %3$@ vücut kitle indeksine karşılık gelir; bu sağlıklı aralığın altında. Bunun yerine kilonu korumayı ya da almayı seçebilirsin."
+          }
+        }
+      }
+    },
+    "onboarding.losingNotAdvised.title": {
+      "comment": "Sheet title when current BMI is under 18.5 and the goal is to lose.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We don't recommend losing weight right now"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şu an kilo vermeni önermiyoruz"
+          }
+        }
+      }
+    },
+    "onboarding.obstacles.consistency": {
+      "comment": "Obstacle option.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Staying consistent"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutarlılık"
+          }
+        }
+      }
+    },
+    "onboarding.obstacles.continue %lld": {
+      "comment": "Continue button with the number of selected obstacles.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Continue · %lld selected"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Continue · %lld selected"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Devam · %lld seçili"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Devam · %lld seçili"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "onboarding.obstacles.motivation": {
+      "comment": "Obstacle option.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Motivation"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Motivasyon"
+          }
+        }
+      }
+    },
+    "onboarding.obstacles.notKnowingWhatToEat": {
+      "comment": "Obstacle option.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not knowing what to eat"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne yiyeceğimi bilmemek"
+          }
+        }
+      }
+    },
+    "onboarding.obstacles.snacking": {
+      "comment": "Obstacle option.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snacking"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atıştırma"
+          }
+        }
+      }
+    },
+    "onboarding.obstacles.subtitle": {
+      "comment": "Obstacles question subtitle.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick as many as you like. We'll tailor tips to them."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Birden fazla seçebilirsin. İpuçlarını buna göre hazırlayacağız."
+          }
+        }
+      }
+    },
+    "onboarding.obstacles.time": {
+      "comment": "Obstacle option.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lack of time"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaman"
+          }
+        }
+      }
+    },
+    "onboarding.obstacles.title": {
+      "comment": "Obstacles question title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's hardest for you?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seni en çok ne zorluyor?"
+          }
+        }
+      }
+    },
+    "onboarding.pace.detail.gain %@ %@ %@": {
+      "comment": "Arguments: current weight, target weight, daily calorie surplus.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ → %2$@ · about %3$@ kcal surplus a day"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ → %2$@ · günde yaklaşık %3$@ kcal fazla"
+          }
+        }
+      }
+    },
+    "onboarding.pace.detail.lose %@ %@ %@": {
+      "comment": "Arguments: current weight, target weight, daily calorie deficit.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ → %2$@ · about %3$@ kcal deficit a day"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ → %2$@ · günde yaklaşık %3$@ kcal açık"
+          }
+        }
+      }
+    },
+    "onboarding.pace.fastest": {
+      "comment": "Label at the fast end of the pace slider.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastest"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En hızlı"
+          }
+        }
+      }
+    },
+    "onboarding.pace.fastestWarning": {
+      "comment": "Shown on the fastest weight-loss pace.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is the fastest option. At this pace tiredness and muscle loss become more likely; a slower pace is easier to keep up for most people."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu en hızlı seçenek. Bu tempoda yorgunluk ve kas kaybı riski artabilir; çoğu kişi için daha yavaş bir hız daha sürdürülebilir."
+          }
+        }
+      }
+    },
+    "onboarding.pace.floorWarning": {
+      "comment": "Analysis §6.4 warning when the minimum calorie floor applies.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The calories for this pace would be too low, so we suggest a slower pace."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu hız için önerilen kalori çok düşük, daha yavaş bir hız seçmeni öneririz."
+          }
+        }
+      }
+    },
+    "onboarding.pace.goalDate %@": {
+      "comment": "Argument is the estimated goal date.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You could reach your goal by %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedefine %@ tarihinde ulaşabilirsin"
+          }
+        }
+      }
+    },
+    "onboarding.pace.label.gain": {
+      "comment": "Label above the pace value.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekly weight gain"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haftalık kilo artışı"
+          }
+        }
+      }
+    },
+    "onboarding.pace.label.lose": {
+      "comment": "Label above the pace value.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekly weight loss"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haftalık kilo kaybı"
+          }
+        }
+      }
+    },
+    "onboarding.pace.noGoalDate": {
+      "comment": "Shown when the calorie floor leaves no deficit.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We can't estimate a goal date at this pace"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu hızla tahmini bir hedef tarihi hesaplanamıyor"
+          }
+        }
+      }
+    },
+    "onboarding.pace.recommended": {
+      "comment": "Badge on the default pace.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recommended"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önerilen"
+          }
+        }
+      }
+    },
+    "onboarding.pace.slowest": {
+      "comment": "Label at the slow end of the pace slider.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slow and easy"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yavaş ve rahat"
+          }
+        }
+      }
+    },
+    "onboarding.pace.title": {
+      "comment": "Pace question title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How fast do you want to go?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne kadar hızlı ilerlemek istersin?"
+          }
+        }
+      }
+    },
+    "onboarding.pace.unit.kg": {
+      "comment": "Pace unit.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kg / week"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kg / hafta"
+          }
+        }
+      }
+    },
+    "onboarding.pace.unit.lb": {
+      "comment": "Pace unit.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lb / week"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lb / hafta"
+          }
+        }
+      }
+    },
+    "onboarding.plan.calories": {
+      "comment": "Label on the calorie card.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily calorie target"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günlük kalori hedefin"
+          }
+        }
+      }
+    },
+    "onboarding.plan.carbs": {
+      "comment": "Macro name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carbs"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Karbonhidrat"
+          }
+        }
+      }
+    },
+    "onboarding.plan.disclaimer": {
+      "comment": "Medical disclaimer, analysis §16.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This plan is not medical advice. If you have a health condition, talk to your doctor."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu plan tıbbi tavsiye değildir. Bir sağlık sorunun varsa doktoruna danış."
+          }
+        }
+      }
+    },
+    "onboarding.plan.fat": {
+      "comment": "Macro name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fat"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yağ"
+          }
+        }
+      }
+    },
+    "onboarding.plan.grams %lld": {
+      "comment": "Macro grams.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld g"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld g"
+          }
+        }
+      }
+    },
+    "onboarding.plan.protein": {
+      "comment": "Macro name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protein"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protein"
+          }
+        }
+      }
+    },
+    "onboarding.plan.subtitle": {
+      "comment": "Plan result subtitle.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can update your targets in Settings at any time."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedeflerini istediğin zaman Ayarlar'dan güncelleyebilirsin."
+          }
+        }
+      }
+    },
+    "onboarding.plan.targetWeight": {
+      "comment": "Label on the goal card.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Target weight"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedef kilo"
+          }
+        }
+      }
+    },
+    "onboarding.plan.title": {
+      "comment": "Plan result title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your plan is ready"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planın hazır"
+          }
+        }
+      }
+    },
+    "onboarding.plan.today": {
+      "comment": "Start of the goal timeline.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugün"
+          }
+        }
+      }
+    },
+    "onboarding.plan.water": {
+      "comment": "Label on the water card.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily water target"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günlük su hedefin"
+          }
+        }
+      }
+    },
+    "onboarding.preparing.calories": {
+      "comment": "Plan preparation step.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setting your calorie target"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalori hedefin belirleniyor"
+          }
+        }
+      }
+    },
+    "onboarding.preparing.macros": {
+      "comment": "Plan preparation step.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balancing your macros"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Makro dağılımın ayarlanıyor"
+          }
+        }
+      }
+    },
+    "onboarding.preparing.metabolism": {
+      "comment": "Plan preparation step.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculating your metabolism"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metabolizman hesaplanıyor"
+          }
+        }
+      }
+    },
+    "onboarding.preparing.subtitle": {
+      "comment": "Plan preparation subtitle.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We're building targets just for you from your answers."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cevaplarına göre sana özel hedefler oluşturuyoruz."
+          }
+        }
+      }
+    },
+    "onboarding.preparing.title": {
+      "comment": "Plan preparation title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparing your plan"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planın hazırlanıyor"
+          }
+        }
+      }
+    },
+    "onboarding.preparing.water": {
+      "comment": "Plan preparation step.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculating your water target"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Su hedefin hesaplanıyor"
+          }
+        }
+      }
+    },
+    "onboarding.progress %lld %lld": {
+      "comment": "Progress counter, e.g. 3/11.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld/%2$lld"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld/%2$lld"
+          }
+        }
+      }
+    },
+    "onboarding.progress.accessibility %lld %lld": {
+      "comment": "VoiceOver reading of the progress counter.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step %1$lld of %2$lld"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adım %1$lld / %2$lld"
+          }
+        }
+      }
+    },
+    "onboarding.ruler.hint": {
+      "comment": "Hint under the scrolling ruler.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swipe to change"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değiştirmek için kaydır"
+          }
+        }
+      }
+    },
+    "onboarding.saveFailed.message": {
+      "comment": "Alert message when saving the plan fails.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Please try again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lütfen tekrar dene."
+          }
+        }
+      }
+    },
+    "onboarding.saveFailed.retry": {
+      "comment": "Alert retry button.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekrar dene"
+          }
+        }
+      }
+    },
+    "onboarding.saveFailed.title": {
+      "comment": "Alert title when saving the plan fails.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't save your plan"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planın kaydedilemedi"
+          }
+        }
+      }
+    },
+    "onboarding.sex.female": {
+      "comment": "Sex option.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Female"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kadın"
+          }
+        }
+      }
+    },
+    "onboarding.sex.male": {
+      "comment": "Sex option.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Male"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erkek"
+          }
+        }
+      }
+    },
+    "onboarding.sex.subtitle": {
+      "comment": "Sex question subtitle.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We use it to calculate your metabolic rate."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metabolizma hızını hesaplarken kullanıyoruz."
+          }
+        }
+      }
+    },
+    "onboarding.sex.title": {
+      "comment": "Sex question title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's your sex?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cinsiyetin nedir?"
+          }
+        }
+      }
+    },
+    "onboarding.targetWeight.accessibility": {
+      "comment": "Accessibility label of the target weight ruler.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Target weight"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedef kilo"
+          }
+        }
+      }
+    },
+    "onboarding.targetWeight.againstGoal.gain": {
+      "comment": "Shown when the target is not above the current weight.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To gain weight, your target must be above your current weight."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilo almak için hedefin mevcut kilonun üstünde olmalı."
+          }
+        }
+      }
+    },
+    "onboarding.targetWeight.againstGoal.lose": {
+      "comment": "Shown when the target is not below the current weight.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To lose weight, your target must be below your current weight."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilo vermek için hedefin mevcut kilonun altında olmalı."
+          }
+        }
+      }
+    },
+    "onboarding.targetWeight.bmi %@": {
+      "comment": "Feedback message when the target BMI is above the healthy range; argument is the BMI.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At your target your body mass index will be %@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedefinde vücut kitle indeksin %@ olacak."
+          }
+        }
+      }
+    },
+    "onboarding.targetWeight.bmi.healthy %@": {
+      "comment": "Feedback message; argument is the BMI.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At your target your body mass index will be %@, within the healthy range."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedefinde vücut kitle indeksin %@ olacak; sağlıklı aralıkta."
+          }
+        }
+      }
+    },
+    "onboarding.targetWeight.feedback.gain %@": {
+      "comment": "Feedback title; argument is the weight difference with unit.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaining %@ is a realistic goal"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ almak gerçekçi bir hedef"
+          }
+        }
+      }
+    },
+    "onboarding.targetWeight.feedback.lose %@": {
+      "comment": "Feedback title; argument is the weight difference with unit.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Losing %@ is a realistic goal"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ vermek gerçekçi bir hedef"
+          }
+        }
+      }
+    },
+    "onboarding.targetWeight.subtitle %@": {
+      "comment": "Target weight subtitle; argument is the current weight with unit.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current weight: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mevcut kilon: %@"
+          }
+        }
+      }
+    },
+    "onboarding.targetWeight.title": {
+      "comment": "Target weight question title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's your target weight?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedef kilon kaç?"
+          }
+        }
+      }
+    },
+    "onboarding.underage.advice.message": {
+      "comment": "Age limit advice card message.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you have a goal about your eating, we suggest talking to a doctor, a dietitian or your family."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beslenmenle ilgili bir hedefin varsa bir doktor, diyetisyen ya da ailenle konuşmanı öneririz."
+          }
+        }
+      }
+    },
+    "onboarding.underage.advice.title": {
+      "comment": "Age limit advice card title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looking after yourself"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kendini iyi hissetmek için"
+          }
+        }
+      }
+    },
+    "onboarding.underage.correctBirthDate": {
+      "comment": "Button back to the birth date screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correct my date of birth"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğum tarihimi düzelt"
+          }
+        }
+      }
+    },
+    "onboarding.underage.message": {
+      "comment": "Age limit explanation.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Our calorie and weight targets are calculated for adults. While you're still growing, your body's needs are different and cutting calories may not be right."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalori ve kilo hedeflerimiz yetişkinlere göre hesaplanıyor. Büyüme çağında vücudunun ihtiyaçları farklıdır ve kalori kısıtlaması doğru olmayabilir."
+          }
+        }
+      }
+    },
+    "onboarding.underage.title": {
+      "comment": "Age limit title, analysis §5.3.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This app is for adults 18 and over"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu uygulama 18 yaş ve üzeri içindir"
+          }
+        }
+      }
+    },
+    "onboarding.unhealthyTarget.accept %@": {
+      "comment": "Button that sets the lowest healthy target; argument is the weight with unit.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set my target to %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedefimi %@ yap"
+          }
+        }
+      }
+    },
+    "onboarding.unhealthyTarget.change": {
+      "comment": "Button that closes the sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change my target"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedefimi değiştir"
+          }
+        }
+      }
+    },
+    "onboarding.unhealthyTarget.message %@ %@ %@ %@": {
+      "comment": "Arguments: height, target weight, BMI, healthy weight range.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At %1$@ tall, %2$@ means a body mass index of %3$@. The healthy range is about %4$@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ boy için %2$@, %3$@ vücut kitle indeksine karşılık gelir. Sağlıklı aralık yaklaşık %4$@."
+          }
+        }
+      }
+    },
+    "onboarding.unhealthyTarget.title": {
+      "comment": "Sheet title when the target BMI is under 18.5.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This target is below the healthy range"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu hedef sağlıklı aralığın altında"
+          }
+        }
+      }
+    },
+    "onboarding.unit.cm": {
+      "comment": "Centimetre unit symbol.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cm"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cm"
+          }
+        }
+      }
+    },
+    "onboarding.unit.ftIn": {
+      "comment": "Feet and inches unit switch.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ft / in"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ft / in"
+          }
+        }
+      }
+    },
+    "onboarding.unit.kcal": {
+      "comment": "Kilocalorie unit symbol.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kcal"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kcal"
+          }
+        }
+      }
+    },
+    "onboarding.unit.kg": {
+      "comment": "Kilogram unit symbol.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kg"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kg"
+          }
+        }
+      }
+    },
+    "onboarding.unit.lb": {
+      "comment": "Pound unit symbol.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lb"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lb"
+          }
+        }
+      }
+    },
+    "onboarding.welcome.sample.first": {
+      "comment": "Sample estimate on the welcome illustration.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menemen · 210 kcal"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menemen · 210 kcal"
+          }
+        }
+      }
+    },
+    "onboarding.welcome.sample.protein": {
+      "comment": "Sample macro on the welcome illustration.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protein 14 g"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protein 14 g"
+          }
+        }
+      }
+    },
+    "onboarding.welcome.sample.second": {
+      "comment": "Sample estimate on the welcome illustration.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simit · 280 kcal"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simit · 280 kcal"
+          }
+        }
+      }
+    },
+    "onboarding.welcome.start": {
+      "comment": "Welcome screen button that starts onboarding.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get started"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başla"
+          }
+        }
+      }
+    },
+    "onboarding.welcome.subtitle": {
+      "comment": "Welcome screen value proposition.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI recognises your plate and works out its calories and macros in seconds."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yapay zekâ tabağını tanır, kalori ve makrolarını saniyeler içinde hesaplar."
+          }
+        }
+      }
+    },
+    "onboarding.welcome.title": {
+      "comment": "Welcome screen headline.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snap a photo,\nknow the calories"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğrafını çek,\nkalorisini bil"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

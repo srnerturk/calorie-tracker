@@ -7,6 +7,10 @@ public enum AppColor: String, CaseIterable, Sendable {
     case accent
     /// Selected card and badge background.
     case accentSoft
+    /// Text and icons on `accentSoft`: selected chip, secondary button, positive feedback.
+    case accentStrong
+    /// Text and icons on `accent`: primary button, plan calorie card.
+    case onAccent
     /// Screen background.
     case background
     /// Card and sheet.
@@ -33,6 +37,15 @@ public enum AppColor: String, CaseIterable, Sendable {
     case destructiveSoft
     /// Stepper, search field, neutral box.
     case fill
+    /// Unfilled part of progress bars, sliders and pending steps.
+    case track
+    /// Unselected radio and checkbox outline, ruler minor ticks, sheet grabber.
+    case controlBorder
+    /// Water icon box and info card background.
+    case waterSoft
+    case proteinSoft
+    case carbsSoft
+    case fatSoft
 
     public var color: Color {
         Color(rawValue, bundle: .module)

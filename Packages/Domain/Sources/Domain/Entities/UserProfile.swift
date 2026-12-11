@@ -53,24 +53,24 @@ public struct UserProfile: Identifiable, Equatable, Sendable {
     }
 }
 
-public enum Sex: Sendable {
+public enum Sex: CaseIterable, Sendable {
     case female
     case male
 }
 
-public enum UnitSystem: Sendable {
+public enum UnitSystem: CaseIterable, Sendable {
     case metric
     case imperial
 }
 
-public enum Goal: Sendable {
+public enum Goal: CaseIterable, Sendable {
     case lose
     case maintain
     case gain
 }
 
 /// Analysis §5.2. Multipliers belong to plan calculation, not to this type.
-public enum ActivityLevel: Sendable {
+public enum ActivityLevel: CaseIterable, Sendable {
     case sedentary
     case lightlyActive
     case moderatelyActive
@@ -79,14 +79,14 @@ public enum ActivityLevel: Sendable {
 }
 
 /// Weekly exercise days: 0 / 1–2 / 3–4 / 5+ (analysis §5.1, screen 10).
-public enum ExerciseFrequency: Sendable {
+public enum ExerciseFrequency: CaseIterable, Sendable {
     case none
     case oneToTwoDays
     case threeToFourDays
     case fivePlusDays
 }
 
-public enum DietPreference: Sendable {
+public enum DietPreference: CaseIterable, Sendable {
     case standard
     case vegetarian
     case vegan
@@ -94,7 +94,7 @@ public enum DietPreference: Sendable {
 }
 
 /// "What challenges you most?" (analysis §5.1, screen 12). Not used in plan calculation.
-public enum Obstacle: Sendable {
+public enum Obstacle: CaseIterable, Sendable {
     case consistency
     case snacking
     case time

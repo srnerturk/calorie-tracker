@@ -18,10 +18,10 @@ The task is done only when it prints `✔ verify passed`.
 
 1. `python3 scripts/check_localizations.py`: every String Catalog key is translated into every language in `App/Resources/Info.plist` › `CFBundleLocalizations`.
 2. `swiftformat --lint .`: fix with `swiftformat .`
-3. `swiftlint lint --strict`: warnings fail too.
-4. `cd Packages/Domain && swift test`: fast domain suite on macOS.
+3. `swiftlint lint --strict`: warnings fail too. The cache lives under `$TMPDIR` so it works inside the sandbox.
+4. `swift test` in `Packages/Domain` and `Packages/Data`: fast suites on macOS (Data uses an in-memory SwiftData store).
 5. `xcodegen generate`: `CalorieTracker.xcodeproj` is generated, never committed.
-6. `xcodebuild test -scheme CalorieTracker`: builds the app and runs `DomainTests`, `DesignSystemTests` and `PlaceholderTests`. Add every new test target to `schemes.CalorieTracker.test.targets` in `project.yml`.
+6. `xcodebuild test -scheme CalorieTracker`: builds the app and runs every target in `schemes.CalorieTracker.test.targets` in `project.yml` (Domain, DataLayer, DesignSystem, Placeholder, Launch, Onboarding tests). Add every new test target there.
 
 ## Fast loops while working
 
@@ -35,7 +35,17 @@ cd Packages/Features && swift build --build-tests \
 ## Known environment issues
 
 - Missing tools: `brew bundle` (reads `Brewfile`).
-- Inside Claude Code's sandbox, `xcodebuild` and `simctl` cannot reach CoreSimulator, and SwiftPM needs `--disable-sandbox`. Steps 5–6 then have to be run by the user (`! scripts/verify.sh 2>&1`, without `| tail`, which hides all output until the end). Say so in the summary rather than skipping silently.
+- Inside Claude Code's sandbox, `xcodebuild` and `simctl` cannot reach CoreSimulator, and SwiftPM needs `--disable-sandbox`. Steps 5–6 then have to be run by the user (`! scripts/verify.sh 2>&1`, without `| tail`, which hides all output until the end). Say so in the summary rather than skipping silently. Even `xcodebuild build -destination 'generic/platform=iOS Simulator'` fails there: SwiftPM and the macro plugin server try to open their own sandbox.
+- What still works inside the sandbox: steps 1–4 (`swift test --disable-sandbox`), compiling DesignSystem and Features (with their tests) for iOS through the fast loop above (add `--disable-sandbox`), and type-checking the App sources against those builds (`Data` must be built for iOS first the same way):
+  ```bash
+  SDK="$(xcrun --sdk iphonesimulator --show-sdk-path)"
+  xcrun swiftc -typecheck -swift-version 6 -Xfrontend -disable-sandbox -sdk "$SDK" \
+    -target arm64-apple-ios17.0-simulator -D DEBUG \
+    -I Packages/Features/.build/out/Products/Debug-iphonesimulator \
+    -I Packages/Data/.build/out/Products/Debug-iphonesimulator \
+    App/*.swift App/CompositionRoot/*.swift
+  ```
+  View model and DesignSystem tests then compile but have not run: report them as unrun.
 - `xcodebuild -quiet` hides test counts. Read them from the newest result bundle; inside the sandbox `xcresulttool` needs a writable home:
   ```bash
   R=$(ls -td ~/Library/Developer/Xcode/DerivedData/CalorieTracker-*/Logs/Test/*.xcresult | head -1)

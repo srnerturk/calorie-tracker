@@ -9,6 +9,8 @@ let package = Package(
     products: [
         .library(name: "Navigation", targets: ["Navigation"]),
         .library(name: "Placeholder", targets: ["Placeholder"]),
+        .library(name: "Launch", targets: ["Launch"]),
+        .library(name: "Onboarding", targets: ["Onboarding"]),
     ],
     dependencies: [
         .package(path: "../Domain"),
@@ -28,6 +30,36 @@ let package = Package(
             name: "PlaceholderTests",
             dependencies: [
                 "Placeholder",
+                .product(name: "Domain", package: "Domain"),
+            ]
+        ),
+        .target(
+            name: "Launch",
+            dependencies: [
+                .product(name: "Domain", package: "Domain"),
+                .product(name: "DesignSystem", package: "DesignSystem"),
+            ],
+            resources: [.process("Resources")]
+        ),
+        .testTarget(
+            name: "LaunchTests",
+            dependencies: [
+                "Launch",
+                .product(name: "Domain", package: "Domain"),
+            ]
+        ),
+        .target(
+            name: "Onboarding",
+            dependencies: [
+                .product(name: "Domain", package: "Domain"),
+                .product(name: "DesignSystem", package: "DesignSystem"),
+            ],
+            resources: [.process("Resources")]
+        ),
+        .testTarget(
+            name: "OnboardingTests",
+            dependencies: [
+                "Onboarding",
                 .product(name: "Domain", package: "Domain"),
             ]
         ),

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Full verification: localizations, format, lint, fast domain tests, project generation, build and all tests.
+# Full verification: localizations, format, lint, fast domain and data tests, project generation, build and all tests.
 # Usage: scripts/verify.sh            (picks the newest available iPhone simulator)
 #        SIMULATOR_ID=<udid> scripts/verify.sh
 set -euo pipefail
@@ -14,10 +14,12 @@ step "SwiftFormat"
 swiftformat --lint . --quiet
 
 step "SwiftLint"
-swiftlint lint --strict --quiet
+# Cache under TMPDIR: the default cache folder is not writable inside Claude Code's sandbox.
+swiftlint lint --strict --quiet --cache-path "${TMPDIR:-/tmp}/swiftlint-cache"
 
-step "Domain tests (macOS, no simulator)"
+step "Domain and Data tests (macOS, no simulator)"
 (cd Packages/Domain && swift test --quiet)
+(cd Packages/Data && swift test --quiet)
 
 step "Generate Xcode project"
 xcodegen generate --quiet

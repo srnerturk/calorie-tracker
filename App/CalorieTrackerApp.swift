@@ -1,12 +1,16 @@
+import Launch
 import SwiftUI
 
 @main
 struct CalorieTrackerApp: App {
-    private let container = AppContainer()
+    private let container = Result { try AppContainer() }
 
     var body: some Scene {
         WindowGroup {
-            AppRootView(container: container)
+            switch container {
+            case let .success(container): AppRootView(container: container)
+            case .failure: LaunchFailureView()
+            }
         }
     }
 }

@@ -10,6 +10,8 @@ public enum Radius {
     public static let smallCard: CGFloat = 18
     /// Primary button, date strip, icon box.
     public static let button: CGFloat = 16
+    /// Info card, segmented control, stepper (style summary components).
+    public static let control: CGFloat = 14
     /// Small box, stepper.
     public static let small: CGFloat = 12
     /// Badge.

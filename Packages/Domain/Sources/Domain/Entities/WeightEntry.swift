@@ -18,7 +18,7 @@ public struct WeightEntry: Identifiable, Equatable, Sendable {
     }
 }
 
-public enum WeightSource: Sendable {
+public enum WeightSource: CaseIterable, Sendable {
     case manual
     case appleHealth
 }

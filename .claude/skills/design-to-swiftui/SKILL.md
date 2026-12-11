@@ -19,15 +19,20 @@ description: How to turn a screen in design/ (Claude Design .dc.html exports) in
 | Font size / weight | `.typography(.title)`, `.typography(.body, weight: .semibold)` |
 | 4/8/12/16/20/24 gaps | `Spacing.xxs … .xl`; screen margins `Spacing.onboardingScreenMargin` / `.mainScreenMargin` |
 | Corner radius | `Radius.*` with `RoundedRectangle(cornerRadius:, style: .continuous)` |
-| 56 button, 44 touch, ring 196/18, tab bar 88/64 | `Layout.*` |
+| 56 button, 44 touch, ring 196/18, tab bar 88/64, component and illustration sizes | `Layout.*` |
 | Card shadow | `.cardElevation()` |
+| CSS `letter-spacing` on display text | built into `.typography(_:)` (`Typography.tracking`) |
 
-- No `Color(red:…)`, hex values or magic numbers in feature code. If a value has no token (e.g. the greys `#D5D7D1`, `#9A9FA8`, `#E1E2DD`; radii 14 and 10), **ask** whether to map it to an existing token or add a new one. Add new tokens in DesignSystem, never locally. A new color also needs an entry in `AppColorTests`.
+- No `Color(red:…)`, hex values or magic numbers in feature code. If a value has no token, **ask** whether to map it to an existing token or add a new one. Add new tokens in DesignSystem, never locally; a one-off illustration size also goes in `Layout` with a comment naming the artboard. A new color also needs an entry in `AppColorTests`.
+- Already mapped (onboarding): `#E4E5E0` → `track`, `#D5D7D1`/`#B9BCB4` → `controlBorder`, `#0F6B3B`/`#2F5E43` → `accentStrong`, white on accent → `onAccent`, `#E6F0FE`/`#EAF1FE` → `waterSoft`, `#ECE8FF`/`#F1ECFF` → `proteinSoft`, `#FCF1CC` → `carbsSoft`, `#FBE3EB` → `fatSoft`, `#4A5058`/`#9FA4AC` → `textSecondary`, `#7A3E0A` → `warningText`, `#E3F2E8` → `accentSoft`, radius 14 → `Radius.control`. Font sizes off the scale map to the nearest style (64/52/40 → `numericL`, 24/20 → `title2`, 18 → `headline`).
 - CSS `box-shadow` blur ≈ 2 × SwiftUI `shadow(radius:)`.
+- `DesignSystem.Layout` shadows SwiftUI's `Layout` protocol in files that import both: write `SwiftUI.Layout` for a custom layout.
 
 ## 3. Shared component or local view?
 
-Create a component in `Packages/DesignSystem/Sources/DesignSystem/Components/` when the style summary lists it (buttons, selection card, chip, segmented control, list row, info card, stepper, ring, progress bar) **or** when a second screen needs it. Otherwise keep a `private` subview in the feature. Components take plain values and closures, never Domain types.
+Create a component in `Packages/DesignSystem/Sources/DesignSystem/Components/` when the style summary lists it **or** when a second screen needs it. Otherwise keep a `private` subview in the feature. Components take plain values and closures, never Domain types.
+
+Existing: `.buttonStyle(.primary / .secondary / .text())`, `SelectionCard` + `SelectionIconBox` + `SelectionIndicator` + `.selectableCardBackground(isSelected:)`, `Chip`, `SegmentedPicker`, `ProgressBar`, `InfoCard` (`.info / .warning / .positive`), `Badge`, `RingProgress`, `CircleIconButton`, `RulerPicker`.
 
 ## 4. Text and localization
 
