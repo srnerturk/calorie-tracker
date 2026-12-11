@@ -12,12 +12,16 @@ The rules themselves live only in `docs/kalori-takip-mvp-is-analizi.md`; this sk
 | Rule | Analysis | Location in `Packages/Domain/Sources/Domain/` |
 |---|---|---|
 | BMR (Mifflin-St Jeor), TDEE, activity multipliers | §6.1, §6.2, §5.2 | `Plan/EnergyCalculator.swift` |
-| Daily deficit/surplus from pace; target date | §6.3 | `Plan/GoalAdjustment.swift` |
+| Pace options/defaults, daily deficit/surplus, goal date, target direction | §6.3 | `Plan/GoalAdjustment.swift` |
 | Minimum calorie floor (also for manual edits) | §6.4, §12, §19 | `Safety/MinimumCalorieFloor.swift` |
 | Macro split and rounding | §6.5 | `Plan/MacroSplit.swift` |
 | Water target | §6.6 | `Plan/WaterTarget.swift` |
+| Whole plan (10 kcal rounding, floor → slower effective pace and later date) | §6 | `Plan/PlanCalculator.swift` (`PlanInput` → `PersonalPlan`) |
+| BMI, healthy weight range (24.9 upper bound is display only) | §5.3 | `Safety/BodyMassIndex.swift` |
 | Age under 18, target BMI, current BMI vs "lose" | §5.3 | `Safety/OnboardingSafetyRules.swift` |
 | Height/weight input ranges | §5.1 | `Safety/BodyMeasurementLimits.swift` |
+| Onboarding order, skipped screens, required answers, where safety rules stop the flow | §5.1, §5.3 | `Onboarding/OnboardingFlow.swift`. Activity comes **before** pace (the pace screen needs TDEE for the §6.4 floor; product decision 2026-12-11) |
+| Finishing onboarding (weight, targets, then profile last) | §5, §13 | `UseCases/CompleteOnboarding.swift` |
 | Plan recalculation, 2 kg prompt | §6.7 | `Plan/PlanRecalculationPolicy.swift` |
 | Default meal by time of day | §7.2 | `Meals/MealTypeResolver.swift` |
 | Proportional portion scaling | §8.2 | `Meals/PortionScaler.swift` |

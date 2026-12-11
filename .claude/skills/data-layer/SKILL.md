@@ -24,11 +24,13 @@ Packages/Data/Tests/DataLayerTests/SwiftDataWaterEntryRepositoryTests.swift
 
 ## Steps (test first)
 
-1. **Test.** Add a `DataLayerTests` target (and add it to `project.yml`'s test scheme) on first use. Test through the Domain protocol against an in-memory store: `ModelConfiguration(isStoredInMemoryOnly: true)`. Cover save → fetch round-trip, replace-by-id, delete, and the day/interval filtering the protocol documents.
-2. **Model.** Name it `<Entity>Record`, `@Model final class`, `internal`. Store enums as `String` raw values defined **in the mapper**, not on the Domain enum. `@Attribute(.unique) var id: UUID`.
-3. **Mapper.** `init(_ entity:)`, `func update(from:)` and `func toDomain() throws -> Entity` (throw on unknown raw values). Records never leave the package.
-4. **Repository.** A `public actor` that holds a `ModelContainer` and creates its own `ModelContext` (or a `@ModelActor`). Return Domain entities only. Day boundaries use an injected `Calendar`.
-5. **Wire.** In `App/CompositionRoot/AppContainer.swift`, replace the stand-in (e.g. `UnconfiguredDailyTargetsRepository`) with the real repository, and delete the stand-in.
+1. **Test.** In `Tests/DataLayerTests/`, test through the Domain protocol against `PersistenceStore.inMemory()`. Cover save → fetch round-trip, replace-by-id, delete, and the day/interval filtering the protocol documents. The package also targets macOS, so `cd Packages/Data && swift test` runs the suite without a simulator (inside Claude Code's sandbox add `--disable-sandbox`). Shared fixtures: `Fixtures.swift`.
+2. **Model.** Name it `<Entity>Record`, `@Model final class`, `internal`, and add it to `PersistenceStore.models`. `@Attribute(.unique) var id: UUID`. Store enums as `String`: conform the Domain enum to `StorageKeyed` in `Mappers/StorageKey.swift` (one switch to the key; decoding is derived and throws `StoredValueError` on an unknown key). **Never change a shipped key.**
+3. **Mapper.** `convenience init(_ entity:)`, `func update(from:)` (when the repository replaces by id) and `func toDomain() throws -> Entity`. Records never leave the package.
+4. **Repository.** A `public actor` initialised with `PersistenceStore`, holding its `ModelContainer` and creating a fresh `ModelContext(container)` inside each method (the context never leaves the actor; no `@ModelActor`, whose init would put SwiftData in the public API). Return Domain entities only. Day boundaries use an injected `Calendar`.
+5. **Wire.** In `App/CompositionRoot/AppContainer.swift`, build it from the shared `PersistenceStore` and replace any stand-in.
+
+Small non-relational state (e.g. the onboarding draft) can live in `UserDefaults` as a private `Codable` DTO using the same storage keys: see `Onboarding/UserDefaultsOnboardingDraftRepository.swift`. Hold a suite name, not a `UserDefaults` instance (it is not `Sendable`).
 
 ## Mock vs real external services
 
