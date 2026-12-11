@@ -63,6 +63,7 @@ schemes:
       gatherCoverageData: true
       targets:
         - package: Domain/DomainTests
+        - package: Data/DataLayerTests
         - package: DesignSystem/DesignSystemTests
         - package: Features/PlaceholderTests
     archive:
